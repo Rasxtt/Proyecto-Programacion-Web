@@ -1,0 +1,711 @@
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .recuperar-pagina {
+            min-height: calc(100vh - 105px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            background-color: #faf9fc;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .recuperar-contenedor {
+               width: 100%;
+        max-width: 487px;
+        padding: 25px;
+        background-color: #ffffff;
+        border: 1px solid #ece8f0;
+        border-radius: 8px;
+        box-shadow: 0 3px 14px rgba(35, 20, 48, 0.09);
+        }
+
+        /* Indicador de pasos */
+
+        .recuperar-pasos {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+            margin-bottom: 13px;
+        }
+
+        .recuperar-paso {
+            width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border: 1px solid #e6deed;
+        border-radius: 50%;
+        color: #93889f;
+        background: #ffffff;
+        font-size: 12px;
+        font-weight: 600;
+        }
+
+        .recuperar-paso.activo {
+            color: #ffffff;
+            background-color: #7133ad;
+            border-color: #7133ad;
+        }
+
+        .recuperar-linea {
+            height: 1px;
+            flex: 1;
+            background-color: #e5dceb;
+        }
+
+        /* Encabezado */
+
+        .recuperar-titulo {
+            margin: 0 0 5px;
+            color: #211b29;
+            font-size: 18px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .recuperar-descripcion {
+            margin: 0 0 16px;
+            color: #756b81;
+            font-size: 13.5px;
+            line-height: 1.55;
+        }
+
+        /* Formulario */
+
+        .recuperar-formulario {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .recuperar-label {
+            margin-bottom: -5px;
+            color: #756b81;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .recuperar-input {
+                width: 100%;
+        height: 35px;
+        padding: 0 9px;
+        border: 1px solid #ece7f0;
+        border-radius: 6px;
+        outline: none;
+        background-color: #ffffff;
+        color: #30263a;
+        font-family: inherit;
+        font-size: 14.5px;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .recuperar-input::placeholder {
+            color: #8b8198;
+        }
+
+        .recuperar-input:focus {
+            border-color: #7133ad;
+            box-shadow: 0 0 0 2px rgba(113, 51, 173, 0.1);
+        }
+
+        .recuperar-input[aria-invalid="true"] {
+            border-color: #dc3545;
+        }
+
+        .recuperar-boton {
+                width: 100%;
+        min-height: 26px;
+        padding: 7px 12px;
+        border: none;
+        border-radius: 5px;
+        background-color: #7133ad;
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, opacity 0.2s
+        }
+
+        .recuperar-boton:hover {
+            background-color: #5e278f;
+        }
+
+        .recuperar-boton:disabled {
+            cursor: wait;
+            opacity: 0.7;
+        }
+
+        .recuperar-volver {
+                display: block;
+        width: fit-content;
+        margin: 16px auto;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #7133ad;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        }
+
+        .recuperar-volver:hover {
+            color: #4f1d7c;
+            text-decoration: underline;
+        }
+
+        /* Mensajes de validación y respuesta */
+
+        .recuperar-mensaje {
+            display: none;
+            margin: 0;
+            padding: 9px;
+            border-radius: 5px;
+            font-size: 10px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .recuperar-mensaje.visible {
+            display: block;
+        }
+
+        .recuperar-mensaje.error {
+            color: #a32232;
+            background-color: #fff0f1;
+            border: 1px solid #f4cbd0;
+        }
+
+        .recuperar-mensaje.exito {
+            color: #216b43;
+            background-color: #edf9f1;
+            border: 1px solid #c8ebd3;
+        }
+
+        /* Adaptación para celulares */
+
+        @media (max-width: 480px) {
+            .recuperar-pagina {
+                min-height: calc(100vh - 105px);
+                padding: 28px 16px;
+            }
+
+            .recuperar-contenedor {
+                max-width: 100%;
+                padding: 22px 18px;
+            }
+
+            .recuperar-titulo {
+                font-size: 18px;
+            }
+
+            .recuperar-descripcion {
+                font-size: 11px;
+            }
+
+            .recuperar-label {
+                font-size: 9px;
+            }
+
+            .recuperar-input {
+                height: 38px;
+                font-size: 12px;
+            }
+
+            .recuperar-boton {
+                min-height: 38px;
+                font-size: 11px;
+            }
+
+            .recuperar-volver {
+                font-size: 10px;
+            }
+
+    
+}
+
+
+/* =========================================
+   PASO 2: RECUPERA TU ACCESO
+   Archivo: recuperarEnviado.css
+========================================= */
+
+.recuperar-enviado-pagina {
+    flex: 1;
+    min-height: 0;
+    padding: 160px 20px;
+    background-color: #faf9fc;
+}
+
+/* Tarjeta principal */
+
+.recuperar-enviado-contenedor {
+    width: 100%;
+    max-width: 505px;
+    min-height: 205px;
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: #ffffff;
+    border: 1px solid #e9e3ef;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(35, 20, 48, 0.08);
+}
+
+/* Indicador de pasos */
+
+.recuperar-enviado-contenedor .recuperar-pasos {
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.recuperar-enviado-contenedor .recuperar-paso-completado {
+    color: #ffffff;
+    background-color: #7133ad;
+    border-color: #7133ad;
+    font-size: 9px;
+}
+
+.recuperar-enviado-contenedor .recuperar-linea-activa {
+    background-color: #7133ad;
+}
+
+/* Etiqueta */
+
+.recuperar-enviado-etiqueta {
+    align-self: flex-start;
+    margin: 0 0 12px;
+    color: #857991;
+    font-family: 'Inter', sans-serif;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+}
+
+/* Icono de correo */
+
+.recuperar-enviado-icono {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7133ad;
+    background-color: #f1e8fa;
+    border-radius: 50%;
+}
+
+
+/* Descripción */
+
+.recuperar-enviado-descripcion {
+    max-width: 100%;
+    margin: 0 0 9px;
+    color: #756b81;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.recuperar-enviado-descripcion strong {
+    color: #756b81;
+    font-weight: 500;
+}
+
+/* Botón de reenviar */
+
+.recuperar-enviado-boton {
+    width: 175px;
+    min-height: 25px;
+    padding: 5px 12px;
+    border: 1px solid #b88cde;
+    border-radius: 5px;
+    color: #7133ad;
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.recuperar-enviado-boton:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: #7133ad;
+    border-color: #7133ad;
+}
+
+.recuperar-enviado-boton:disabled {
+    color: #a99bb6;
+    background-color: #faf8fc;
+    border-color: #e5d9ef;
+    cursor: not-allowed;
+}
+
+/* Contador */
+
+.recuperar-enviado-contador {
+    margin: 6px 0 0;
+    color: #82768f;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Mensajes del servidor */
+
+.recuperar-enviado-mensaje {
+    display: none;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.recuperar-enviado-mensaje.visible {
+    display: block;
+}
+
+.recuperar-enviado-mensaje.exito {
+    color: #216b43;
+    background-color: #edf9f1;
+    border: 1px solid #c8ebd3;
+}
+
+.recuperar-enviado-mensaje.error {
+    color: #a32232;
+    background-color: #fff0f1;
+    border: 1px solid #f4cbd0;
+}
+
+
+
+/* Adaptación para celulares */
+
+@media (max-width: 576px) {
+    .recuperar-enviado-pagina {
+        padding: 28px 16px;
+    }
+
+    .recuperar-enviado-contenedor {
+           width: 100%;
+        max-width: 487px;
+        padding: 25px;
+        background-color: #ffffff;
+        border: 1px solid #ece8f0;
+        border-radius: 8px;
+        box-shadow: 0 3px 14px rgba(35, 20, 48, 0.09);
+    }
+
+    .recuperar-enviado-etiqueta {
+        font-size: 8px;
+    }
+
+    .recuperar-enviado-titulo {
+        font-size: 16px;
+    }
+
+    .recuperar-enviado-descripcion {
+        font-size: 10px;
+    }
+
+    .recuperar-enviado-boton {
+        width: 100%;
+        max-width: 240px;
+        min-height: 36px;
+        font-size: 10px;
+    }
+
+    .recuperar-enviado-contador,
+    .recuperar-enviado-volver {
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================
+   PASO 3: NUEVA CONTRASEÑA
+   Archivo: recuperarNuevaPassw.css
+========================================= */
+
+.recuperar-nueva-pagina {
+    flex: 1;
+    min-height: 0;
+    padding: 78px 20px;
+    background-color: #faf9fc;
+}
+
+/* Tarjeta */
+
+.recuperar-nueva-contenedor {
+    width: 100%;
+    max-width: 487px;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #ece8f0;
+    border-radius: 8px;
+    box-shadow: 0 3px 14px rgba(35, 20, 48, 0.09);
+}
+
+/* Indicador de pasos */
+
+.recuperar-nueva-contenedor .recuperar-pasos {
+    width: 100%;
+    gap: 4px;
+    margin-bottom: 14px;
+}
+
+.recuperar-nueva-completado {
+    color: #ffffff;
+    background-color: #7133ad;
+    border-color: #7133ad;
+    font-size: 10px;
+}
+
+.recuperar-nueva-linea-activa {
+    background-color: #7133ad;
+}
+
+/* Etiqueta y encabezado */
+
+.recuperar-nueva-etiqueta {
+    margin: 0 0 7px;
+    color: #857991;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.35px;
+}
+
+.recuperar-nueva-titulo {
+    margin-bottom: 5px;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.recuperar-nueva-descripcion {
+    margin: 0 0 17px;
+    color: #756b81;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* Formulario */
+
+.recuperar-nueva-formulario {
+    gap: 9px;
+}
+
+.recuperar-nueva-formulario .recuperar-label {
+    margin-bottom: -4px;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+}
+
+.recuperar-nueva-input-grupo {
+    position: relative;
+    width: 100%;
+}
+
+.recuperar-nueva-input-grupo .recuperar-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 42px 0 10px;
+    border: 1px solid #ece7f0;
+    border-radius: 6px;
+    color: #30263a;
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+}
+
+.recuperar-nueva-input-grupo .recuperar-input:focus {
+    border-color: #7133ad;
+    box-shadow: 0 0 0 2px rgba(113, 51, 173, 0.1);
+}
+
+.recuperar-nueva-input-grupo .recuperar-input[aria-invalid="true"] {
+    border-color: #dc3545;
+}
+
+/* Botón para ver contraseña */
+
+.recuperar-nueva-ver {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: none;
+    border-radius: 4px;
+    color: #81758e;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.recuperar-nueva-ver:hover {
+    color: #7133ad;
+    background-color: #f5effa;
+}
+
+.recuperar-nueva-ver:focus-visible {
+    outline: 2px solid #7133ad;
+    outline-offset: 2px;
+}
+
+/* Texto de ayuda */
+
+.recuperar-nueva-ayuda {
+    margin: -3px 0 2px;
+    color: #82768f;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* Indicador de seguridad */
+
+.recuperar-nueva-seguridad {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    margin: -1px 0 5px;
+}
+
+.recuperar-nueva-barra {
+    flex: 1;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #e8f0eb;
+}
+
+.recuperar-nueva-barra span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background-color: #198754;
+    transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.recuperar-nueva-nivel {
+    min-width: 48px;
+    color: #82768f;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Mensajes */
+
+.recuperar-nueva-formulario .recuperar-mensaje {
+    width: 100%;
+    margin: 2px 0;
+    padding: 9px 10px;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+}
+
+.recuperar-nueva-formulario .recuperar-mensaje.exito {
+    color: #216b43;
+    background-color: #edf9f1;
+    border: 1px solid #c8ebd3;
+}
+
+.recuperar-nueva-formulario .recuperar-mensaje.error {
+    color: #a32232;
+    background-color: #fff0f1;
+    border: 1px solid #f4cbd0;
+}
+
+/* Guardar contraseña */
+
+.recuperar-nueva-guardar {
+    min-height: 36px;
+    margin-top: 2px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+}
+
+.recuperar-nueva-guardar:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.recuperar-nueva-volver {
+    margin: 8px auto 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 480px) {
+    .recuperar-nueva-pagina {
+        padding: 28px 16px;
+    }
+
+    .recuperar-nueva-contenedor {
+        max-width: 100%;
+        padding: 22px 18px;
+    }
+
+    .recuperar-nueva-titulo {
+        font-size: 17px;
+    }
+
+    .recuperar-nueva-descripcion {
+        font-size: 11px;
+    }
+
+    .recuperar-nueva-input-grupo .recuperar-input {
+        height: 40px;
+        font-size: 12px;
+    }
+
+    .recuperar-nueva-ayuda {
+        font-size: 9px;
+    }
+
+    .recuperar-nueva-guardar {
+        min-height: 40px;
+        font-size: 11px;
+    }
+
+    .recuperar-nueva-volver {
+        font-size: 10px;
+    }
+}
+
+    

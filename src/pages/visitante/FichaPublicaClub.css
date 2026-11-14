@@ -1,0 +1,450 @@
+/* src/pages/visitante/FichaPublicaClub.css */
+
+.visitante-page-container {
+  width: 100%;
+}
+
+/* ==========================================
+   VISTA 1: DIRECTORIO PÚBLICO (Catálogo)
+   ========================================== */
+
+.directorio-header {
+  margin-bottom: 32px;
+}
+
+.directorio-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.directorio-subtitle {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0 0 24px 0;
+}
+
+.directorio-filters {
+  display: flex;
+  gap: 16px;
+  max-width: 600px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+.category-select {
+  padding: 10px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.directorio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.public-club-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.public-club-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+}
+
+.card-banner {
+  height: 80px;
+  background-color: #f3e8ff;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0.35) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  position: relative;
+}
+
+.card-avatar {
+  width: 44px;
+  height: 44px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -22px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #612285;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card-body {
+  padding: 32px 20px 20px 20px;
+}
+
+.card-top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0;
+}
+
+.card-badge {
+  background: #1d4ed8;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  height: 40px;
+  overflow: hidden;
+}
+
+.card-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+}
+
+.card-stats {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.btn-view-card {
+  color: #612285;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.btn-view-card:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================
+   VISTA 2: FICHA DETALLADA DEL CLUB
+   ========================================== */
+
+.ficha-portada-banner {
+  height: 210px;
+  background-color: #f3e8ff;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.4) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  border-radius: 16px;
+  position: relative;
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portada-watermark-text {
+  font-size: 13px;
+  color: #a855f7;
+  font-family: monospace;
+}
+
+.ficha-avatar-circle {
+  width: 72px;
+  height: 72px;
+  background: #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -36px;
+  left: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 20px;
+  color: #612285;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.ficha-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.ficha-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.5px;
+}
+
+.ficha-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ficha-tag-blue {
+  background-color: #1d4ed8;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.ficha-meta-text {
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.ficha-header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.btn-share-outline {
+  border: 1.5px solid #612285;
+  color: #612285;
+  background: transparent;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-solicitar-purple {
+  background-color: #612285;
+  color: #ffffff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-solicitar-purple:hover {
+  background-color: #471765;
+}
+
+.ficha-content-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 36px;
+}
+
+.ficha-section-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 12px 0;
+}
+
+.ficha-description {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.6;
+  margin: 0 0 32px 0;
+}
+
+.ficha-galeria-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.ficha-photo-box {
+  height: 90px;
+  background-color: #f3e8ff;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.4),
+    rgba(255, 255, 255, 0.4) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-placeholder-text {
+  font-size: 11px;
+  color: #a855f7;
+  font-family: monospace;
+}
+
+.sidebar-activities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.activity-card-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.activity-left-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.activity-date-badge {
+  background-color: #612285;
+  color: #ffffff;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.activity-date-badge .month {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.activity-date-badge .day {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.activity-details h4 {
+  margin: 0 0 2px 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.activity-details p {
+  margin: 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.status-badge-publicada {
+  background-color: #f1f5f9;
+  color: #3b82f6;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.contacto-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.contacto-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: #64748b;
+  letter-spacing: 0.5px;
+  margin: 0 0 8px 0;
+}
+
+.contacto-text {
+  font-size: 13px;
+  color: #475569;
+  margin: 0 0 4px 0;
+  font-weight: 500;
+}
+/* HU6 - anuncios públicos del tablón */
+.ficha-anuncios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.ficha-anuncio {
+  background: #ffffff;
+  border: 1px solid #e6e1ee;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.ficha-anuncio-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #6e6580;
+}
+
+.ficha-anuncio h4 {
+  margin: 8px 0 4px 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.ficha-anuncio p {
+  margin: 0;
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.5;
+}

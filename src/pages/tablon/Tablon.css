@@ -1,0 +1,86 @@
+/* HU6 - Tablón del club. Reutiliza los estilos base de HU4 (act-page, act-btn, act-field, act-modal);
+   aquí solo van las clases propias del tablón, con el prefijo "tb-". */
+
+/* Barra del club (estudiante) */
+.tb-membresia { margin-left: auto; color: var(--act-muted); font-size: 14px; white-space: nowrap; }
+
+/* Distribución: anuncios a la izquierda, próximas actividades a la derecha */
+.tb-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: 24px; align-items: start; }
+.tb-heading { align-items: flex-end; }
+
+/* Etiquetas de prioridad (colores del sistema de diseño) */
+.tb-prioridad { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; color: #fff; }
+.tb-prioridad-alta { background: #b4322b; }
+.tb-prioridad-media { background: #b7791f; }
+.tb-prioridad-informativo { background: #3b6fa8; }
+
+/* Tarjeta de anuncio */
+.tb-card { background: #fff; border: 1px solid var(--act-border); border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+.tb-card-fijada { background: #f0e9f9; border-color: #e2d4f2; }
+.tb-card h3 { margin: 10px 0 6px; font-size: 18px; font-weight: 600; }
+.tb-card-top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.tb-fecha { margin-left: auto; color: var(--act-muted); font-size: 14px; }
+.tb-meta { color: var(--act-muted); font-size: 14px; }
+.tb-resumen { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; }
+.tb-card-pie { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
+.tb-card-pie a { font-weight: 600; }
+.tb-contador { color: var(--act-muted); font-weight: 600; }
+
+/* Botones de texto "Editar · Eliminar" */
+.tb-acciones { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; color: var(--act-primary); }
+.act-page .tb-acciones button { border: 0; background: none; padding: 0; color: var(--act-primary); font-weight: 600; font-size: 14px; }
+
+/* Estados: vacío y sin acceso */
+.tb-vacio, .tb-sin-acceso { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 32px 24px; text-align: center; }
+.tb-vacio h2, .tb-sin-acceso h2 { margin: 6px 0 0; font-size: 18px; }
+.tb-vacio .act-btn, .tb-sin-acceso .act-btn { margin-top: 10px; }
+.tb-sin-acceso { background: #faf3e3; border: 1px solid #ecd9b0; border-radius: 14px; }
+.tb-icono { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #f0e9f9; color: var(--act-primary); font-weight: 700; }
+.tb-sin-acceso .tb-icono { background: #fff; color: #b7791f; }
+
+/* Próximas actividades */
+.tb-proximas { padding: 20px; }
+.tb-proximas h2 { font-size: 20px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid var(--act-border); }
+.tb-actividad { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0e9f9; color: #1e1728; }
+.tb-actividad:last-child { border-bottom: 0; }
+.tb-actividad strong { display: block; font-size: 15px; color: #1e1728; }
+.tb-actividad span { display: block; font-size: 13px; color: var(--act-muted); }
+
+/* Detalle del anuncio (6.2) */
+/* Se antepone .act-page porque HU4 define ".act-page p { margin: 0 }" y le ganaría a estas clases. */
+.tb-detalle { padding: 24px 28px; }
+.act-page .tb-breadcrumb { font-size: 14px; margin-bottom: 12px; }
+.act-page .tb-detalle h1 { margin: 14px 0 6px; font-size: 30px; }
+.act-page .tb-autor { font-size: 14px; margin-bottom: 16px; }
+.act-page .tb-contenido { color: #1e1728; white-space: pre-line; }
+.tb-detalle-acciones { display: flex; gap: 12px; margin-top: 16px; }
+.tb-separador { border: 0; border-top: 1px solid var(--act-border); margin: 20px 0; }
+.act-page .tb-sin-comentarios { margin-bottom: 16px; }
+
+/* Comentarios */
+.tb-comentario { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 12px; }
+.tb-avatar { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: #f0e9f9; color: var(--act-primary); font-size: 13px; font-weight: 700; }
+.tb-burbuja { flex: 1; min-width: 0; background: #fbfafd; border: 1px solid var(--act-border); border-radius: 12px; padding: 10px 14px; }
+.tb-burbuja-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.act-page .tb-burbuja p { color: #1e1728; white-space: pre-line; }
+.tb-nuevo, .tb-editar { flex: 1; margin-bottom: 0; }
+.tb-form-botones { display: flex; justify-content: flex-end; align-items: center; gap: 12px; margin-top: 10px; }
+
+/* Modal de anuncio */
+.tb-form-fila { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.tb-form .act-toggle-row { cursor: pointer; }
+
+/* Texto solo para lectores de pantalla */
+.tb-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .tb-grid { grid-template-columns: 1fr; }
+  .tb-membresia { display: none; }
+}
+
+@media (max-width: 760px) {
+  .tb-heading { align-items: flex-start; flex-direction: column; }
+  .tb-form-fila { grid-template-columns: 1fr; gap: 0; }
+  .tb-detalle { padding: 20px 16px; }
+  .tb-acciones { margin-left: 0; }
+}

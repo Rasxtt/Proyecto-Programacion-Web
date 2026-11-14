@@ -1,0 +1,977 @@
+:root {
+    --purple: #7133ad;
+    --purple-dark: #5d278f;
+    --purple-light: #f0e8fa;
+    --purple-border: #e6d9f4;
+    --text: #292338;
+    --muted: #817990;
+    --background: #faf9fc;
+    --border: #e9e3f0;
+    --success: #39a775;
+    --danger: #dc514b;
+    --footer: #1e1729;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+}
+
+/* NAVBAR */
+
+.navbar-custom {
+    min-height: 57px;
+    padding: 9px 0;
+    background: #fff;
+    border: 1px solid #eee9f3;
+    border-bottom: 1px solid #e9e4ef;
+}
+
+.brand-name {
+    color: var(--purple);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+}
+
+.brand-name:hover {
+    color: var(--purple-dark);
+}
+
+.navbar-custom .nav-link {
+    padding: 8px 10px;
+    color: #302a3a;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover,
+.login-link:hover {
+    color: var(--purple);
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-link {
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* BOTONES */
+
+.btn-purple {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 34px;
+    padding: 8px 15px;
+    border: 1px solid var(--purple);
+    border-radius: 7px;
+    background: var(--purple);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-purple:hover,
+.btn-purple:focus-visible {
+    border-color: var(--purple-dark);
+    background: var(--purple-dark);
+    color: #fff;
+}
+
+.btn-purple:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+.btn-outline-custom {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 34px;
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: #352d40;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.btn-outline-custom:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: #faf7ff;
+}
+
+/* CONTENIDO */
+
+.main-container {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 25px 32px 27px;
+    flex: 1;
+}
+
+.register-card {
+    height: 100%;
+    padding: 17px 19px 15px;
+    border: 1px solid #eee8f3;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 13px rgba(43, 25, 66, 0.09);
+    
+}
+
+.form-heading {
+    margin-bottom: 10px;
+}
+
+.form-heading h1 {
+    margin: 0 0 5px;
+    font-size: 20px;
+    line-height: 1.3;
+    font-weight: 800;
+    letter-spacing: -0.55px;
+}
+
+.form-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ETIQUETAS Y CAMPOS */
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #817790;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.65px;
+    text-transform: uppercase;
+}
+
+.form-control,
+.form-select {
+    min-height: 35px;
+    padding: 6px 9px;
+    border: 1px solid #e9e2f0;
+    border-radius: 6px;
+    background-color: #fff;
+    color: #332c40;
+    font-size: 11px;
+    box-shadow: none;
+}
+
+.form-control::placeholder {
+    color: #817990;
+    opacity: 1;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #a77ad3;
+    box-shadow: 0 0 0 3px rgba(113, 51, 173, 0.09);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: var(--success);
+    background-image: none;
+    padding-right: 9px;
+}
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #ed625e;
+    background-image: none;
+    padding-right: 9px;
+}
+
+.invalid-feedback {
+    margin-top: 4px;
+    font-size: 9px;
+}
+
+.valid-feedback {
+    font-size: 9px;
+}
+
+.form-group-custom {
+    margin-top: 13px;
+}
+
+.field-message {
+    min-height: 13px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.message-success {
+    color: var(--success);
+}
+
+.message-error {
+    color: var(--danger);
+}
+
+/* CONTRASEÑAS */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper .form-control {
+    padding-right: 35px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 7px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #8a8097;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--purple);
+    background: #f6f0fb;
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 1px;
+}
+
+/* INTERESES */
+
+.interests-section {
+    margin: 12px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.interests-section legend {
+    float: none;
+    width: auto;
+    margin-bottom: 6px;
+}
+
+.interest-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.interest-chip {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 21px;
+    padding: 3px 10px;
+    border: 1px solid #e9e2f0;
+    border-radius: 20px;
+    background: #fff;
+    color: #7a7087;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.interest-chip:hover {
+    border-color: #b18ad8;
+    color: var(--purple);
+}
+
+.btn-check:checked + .interest-chip {
+    border-color: #a87bd4;
+    background: var(--purple-light);
+    color: #5e2b93;
+}
+
+.btn-check:focus-visible + .interest-chip {
+    outline: 2px solid var(--purple);
+    outline-offset: 2px;
+}
+
+#interestsMessage {
+    margin-top: 5px;
+}
+
+/* TÉRMINOS */
+
+.terms-check {
+    margin-top: 12px;
+    padding-left: 23px;
+    font-size: 10px;
+    color: #6e657b;
+}
+
+.terms-check .form-check-input {
+    margin-left: -23px;
+    border-color: #cfc5d9;
+    cursor: pointer;
+}
+
+.terms-check .form-check-input:checked {
+    border-color: var(--purple);
+    background-color: var(--purple);
+}
+
+.terms-check .form-check-label {
+    line-height: 1.5;
+}
+
+.terms-check a {
+    color: var(--purple);
+    font-weight: 600;
+}
+
+/* ALERTAS */
+
+.form-alert {
+    margin-top: 12px;
+    padding: 9px 10px;
+    border: 1px solid #f5d3d1;
+    border-radius: 6px;
+    background: #fbebea;
+    color: #c4423d;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.form-alert.d-none {
+    display: none;
+}
+
+.alert {
+    font-size: 11px;
+}
+
+/* ACCIONES DEL FORMULARIO */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+    margin-top: 13px;
+}
+
+.form-actions .btn {
+    min-width: 69px;
+}
+
+/* PANEL DERECHO */
+
+.side-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.info-card,
+.verification-card {
+    padding: 17px;
+    border: 1px solid #ece6f2;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.info-card h2,
+.verification-card h2 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 1.4;
+    font-weight: 800;
+}
+
+.benefits-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.benefits-list li {
+    margin: 0 0 3px;
+    color: #786e88;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.benefits-list li:last-child {
+    margin-bottom: 0;
+}
+
+.verification-card {
+    border-color: #f0e8f8;
+    background: #f0e8f8;
+}
+
+.verification-card h2 {
+    margin-bottom: 5px;
+    color: #59278c;
+}
+
+.verification-card p {
+    margin: 0;
+    color: #5f4381;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ESPACIO PARA LA FOTO */
+
+.community-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 240px;
+    overflow: hidden;
+    border-radius: 10px;
+    color: #a393b5;
+}
+
+.community-image span {
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 0.2px;
+}
+
+/*
+Si tienes una fotografía, puedes sustituir el fondo anterior por:
+
+.community-image {
+    background:
+        linear-gradient(rgba(35, 20, 50, .08), rgba(35, 20, 50, .08)),
+        url("/images/comunidad.jpg") center / cover no-repeat;
+}
+*/
+
+/* FOOTER */
+
+.site-footer {
+    width: 100%;
+    margin-top: auto;
+    background: var(--footer);
+    color: #fff;
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 0.7fr 0.8fr 0.7fr 1fr;
+    gap: 22px;
+    align-items: start;
+    padding: 20px 32px 14px;
+}
+
+.footer-brand h2 {
+    margin: 0 0 5px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.footer-brand p {
+    margin: 0;
+    color: #c4bacf;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-column h3 {
+    margin: 0 0 2px;
+    color: #a998c0;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.footer-column a,
+.footer-legal a {
+    color: #d2c8dd;
+    font-size: 10px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.footer-column a:hover,
+.footer-legal a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-legal {
+    padding-top: 10px;
+    color: #a998c0;
+    font-size: 10px;
+    line-height: 1.6;
+    text-align: right;
+}
+
+/* RESPONSIVE */
+
+@media (min-width: 1200px) {
+    .main-container {
+        padding-top: 25px;
+        padding-bottom: 27px;
+    }
+
+    .register-card {
+        padding: 17px 19px 15px;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .main-container {
+        padding: 22px 18px;
+    }
+
+    .navbar-actions {
+        align-items: flex-start;
+        padding: 10px 0 5px;
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 22px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-legal {
+        text-align: left;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .main-container {
+        padding: 15px 12px 20px;
+    }
+
+    .register-card {
+        padding: 16px 13px;
+    }
+
+    .form-heading h1 {
+        font-size: 19px;
+    }
+
+    .interest-options {
+        gap: 6px;
+    }
+
+    .form-actions {
+        gap: 8px;
+    }
+
+    .form-actions .btn {
+        flex: 1;
+    }
+
+    .community-image {
+        min-height: 130px;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 12px;
+        padding: 22px 16px;
+    }
+
+    .footer-brand,
+    .footer-legal {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+
+/* =========================================
+   CUENTA CREADA
+   Archivo: cuentaCreada.css
+========================================= */
+
+.pagina-cuenta-creada {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+/* Contenido principal: tarjeta centrada */
+
+.cuenta-creada-principal {
+    flex: 1;
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 24px;
+    background-color: #faf9fc;
+}
+
+/* Tarjeta */
+
+.cuenta-creada-tarjeta {
+    width: 100%;
+    max-width: 620px;
+    min-height: 270px;
+    padding: 34px 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background-color: #ffffff;
+    border: 1px solid #e1dce8;
+    border-radius: 10px;
+    box-shadow: 0 3px 14px rgba(35, 20, 48, 0.08);
+}
+
+/* Icono de confirmación */
+
+.cuenta-creada-icono {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #198754;
+    background-color: #e6f5ec;
+    border-radius: 50%;
+}
+
+/* Título */
+
+.cuenta-creada-titulo {
+    margin: 0 0 10px;
+    color: #211b29;
+
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.35;
+}
+
+/* Descripción */
+
+.cuenta-creada-descripcion {
+    max-width: 470px;
+    margin: 0 0 22px;
+
+    color: #756b81;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+.cuenta-creada-descripcion strong {
+    color: #756b81;
+    font-weight: 600;
+}
+
+/* Acciones */
+
+.cuenta-creada-acciones {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Estilos comunes de botones */
+
+.cuenta-creada-boton {
+    min-width: 155px;
+    min-height: 42px;
+    padding: 11px 18px;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid #7133ad;
+    border-radius: 7px;
+
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Botón principal */
+
+.cuenta-creada-boton.principal {
+    color: #ffffff;
+    background-color: #7133ad;
+}
+
+.cuenta-creada-boton.principal:hover {
+    color: #ffffff;
+    background-color: #5e278f;
+    border-color: #5e278f;
+}
+
+/* Botón secundario */
+
+.cuenta-creada-boton.secundario {
+    color: #7133ad;
+    background-color: #ffffff;
+}
+
+.cuenta-creada-boton.secundario:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: #7133ad;
+}
+
+.cuenta-creada-boton:focus-visible {
+    outline: 3px solid rgba(113, 51, 173, 0.25);
+    outline-offset: 3px;
+}
+
+.cuenta-creada-boton:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* Mensajes de respuesta */
+
+.cuenta-creada-mensaje {
+    display: none;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 0 16px;
+    padding: 10px 12px;
+
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.cuenta-creada-mensaje.visible {
+    display: block;
+}
+
+.cuenta-creada-mensaje.exito {
+    color: #216b43;
+    background-color: #edf9f1;
+    border: 1px solid #c8ebd3;
+}
+
+.cuenta-creada-mensaje.error {
+    color: #a32232;
+    background-color: #fff0f1;
+    border: 1px solid #f4cbd0;
+}
+
+/* Adaptación para tablets */
+
+@media (max-width: 768px) {
+    .cuenta-creada-principal {
+        min-height: 390px;
+        padding: 40px 22px;
+    }
+
+    .cuenta-creada-tarjeta {
+        max-width: 560px;
+        padding: 32px 28px;
+    }
+
+    .cuenta-creada-titulo {
+        font-size: 22px;
+    }
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 480px) {
+    .cuenta-creada-principal {
+        min-height: 360px;
+        padding: 30px 16px;
+    }
+
+    .cuenta-creada-tarjeta {
+        min-height: 250px;
+        padding: 28px 20px;
+        border-radius: 9px;
+    }
+
+    .cuenta-creada-icono {
+        width: 44px;
+        height: 44px;
+    }
+
+    .cuenta-creada-titulo {
+        font-size: 21px;
+    }
+
+    .cuenta-creada-descripcion {
+        margin-bottom: 20px;
+        font-size: 12px;
+    }
+
+    .cuenta-creada-acciones {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .cuenta-creada-boton {
+        width: 100%;
+        max-width: 260px;
+        min-height: 42px;
+    }
+
+    .cuenta-creada-mensaje {
+        font-size: 11px;
+    }
+}
+
+/* Esto aplica la fuente a toda la tarjeta de registro */
+.register-card {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Estilos específicos para el título principal */
+.register-card h1 {
+    font-size: 28px;         /* Tamaño grande similar al de la imagen */
+    font-weight: 700;        /* Grosor grueso "Bold" */
+    color: #121824;          /* Color oscuro casi negro */
+    margin-bottom: 8px;      /* Espacio abajo del título */
+    letter-spacing: -0.5px;  /* Junta ligeramente las letras como en el diseño */
+}
+
+/* Estilos para el texto secundario (subtítulo) */
+.register-card p {
+    font-size: 14px;         /* Tamaño de texto más pequeño */
+    font-weight: 400;        /* Grosor normal/regular */
+    color: #64748b;          /* Color gris suave como se ve en la imagen */
+    margin-bottom: 24px;     /* Espacio antes de empezar los formularios */
+}
+
+
+
+
+/* ==========================================================================
+   TARJETA DE INFORMACIÓN (LADO DERECHO)
+   ========================================================================== */
+
+/* Estructura general de la tarjeta derecha */
+.info-card {
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff;    /* Fondo blanco limpio */
+    border: 1px solid #f1f5f9;    /* Borde sutil gris claro */
+    border-radius: 12px;          /* Esquinas redondeadas suaves */
+    padding: 24px;                /* Espaciado interno */
+}
+
+/* Título secundario "Qué obtienes con tu cuenta" */
+.info-card h2 {
+    font-size: 16px;              /* Tamaño compacto y profesional */
+    font-weight: 700;             /* Grosor grueso "Bold" */
+    color: #121824;               /* Color oscuro idéntico a los títulos principales */
+    margin-bottom: 20px;          /* Separación con la lista */
+}
+
+/* Párrafos de la lista de beneficios */
+.info-card p {
+    font-size: 15px;              /* Tamaño intermedio y legible */
+    font-weight: 400;             /* Grosor regular */
+    color: #334155;               /* Gris oscuro, intermedio para lectura fluida */
+    margin-bottom: 12px;          /* Espaciado vertical holgado entre ítems */
+    line-height: 0.8;             /* Altura de línea para evitar que se amontone */
+}
+
+/* Eliminar el margen sobrante del último párrafo */
+.info-card p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ==========================================================================
+   TÉRMINOS Y CONDICIONES (DENTRO DEL FORMULARIO)
+   ========================================================================== */
+
+/* Texto al lado de la casilla de verificación */
+.form-check-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;              /* Tamaño destacado en el diseño */
+    font-weight: 400;             /* Grosor regular */
+    color: #121824;               /* Color oscuro sólido */
+    cursor: pointer;              /* Cambia el cursor a mano al pasar por encima */
+    user-select: none;            /* Evita que se seleccione el texto por accidente al hacer clic */
+}

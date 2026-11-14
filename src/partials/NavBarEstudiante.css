@@ -1,0 +1,95 @@
+/* src/partials/NavBarEstudiante.css */
+
+/* ===== Clases compartidas con NavBarVisitante (mismos valores) ===== */
+
+.navbar-visitante {
+  width: 100%;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 48px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.navbar-visitante-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.navbar-brand {
+  font-size: 20px;
+  font-weight: 800;
+  color: #612285;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.navbar-links {
+  display: flex;
+  gap: 24px;
+}
+
+.nav-item-link {
+  font-size: 14px;
+  font-weight: 700;
+  color: #475569;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-item-link:hover,
+.nav-item-link.active {
+  color: #612285;
+}
+
+.navbar-visitante-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ===== Clases propias del NavBarEstudiante ===== */
+
+.navbar-avisos {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6e6580;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.navbar-avisos:hover {
+  color: #612285;
+}
+
+.navbar-usuario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.navbar-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: #f0e9f9;
+  color: #612285;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.navbar-usuario-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e1728;
+}

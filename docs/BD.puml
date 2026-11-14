@@ -1,0 +1,353 @@
+@startuml
+
+!define table(x) entity x << (T,#FFAAAA) >>
+!define primary_key(x) <b><color:red>x</color></b>
+!define foreign_key(x) <color:blue>x</color>
+
+skinparam linetype ortho
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam ranksep 80
+skinparam nodesep 60
+skinparam entityFontSize 10
+skinparam entityFontStyle bold
+skinparam entityBackgroundColor #FEFECE
+skinparam entityBorderColor #A80036
+
+' =====================================================
+' HU-1 : CUENTA Y ACCESO
+' =====================================================
+package "HU-1 Cuenta y acceso" {
+
+class roles {
+  id : INT
+  name : NVARCHAR(15)
+}
+
+class careers {
+  id : INT
+  name : NVARCHAR(60)
+}
+
+class interests {
+  id : INT
+  name : NVARCHAR(40)
+}
+
+class users {
+  id : INT
+  first_names : NVARCHAR(60)
+  last_names : NVARCHAR(60)
+  email : NVARCHAR(100)
+  password_hash : NVARCHAR(255)
+  cycle : INT
+  phone : NVARCHAR(20)
+  photo_url : NVARCHAR(255)
+  email_verified : BIT
+  failed_attempts : INT
+  locked_until : DATETIME2
+  created_at : DATETIME2
+  role_id : INT
+  career_id : INT
+}
+
+class users_interests {
+  id : INT
+  user_id : INT
+  interest_id : INT
+}
+
+class password_resets {
+  id : INT
+  token : NVARCHAR(100)
+  expires_at : DATETIME2
+  used_at : DATETIME2
+  user_id : INT
+}
+
+}
+
+' =====================================================
+' HU-2 : PERFIL DEL CLUB
+' =====================================================
+package "HU-2 Perfil del club" {
+
+class categories {
+  id : INT
+  name : NVARCHAR(30)
+  color : NVARCHAR(7)
+}
+
+class club_statuses {
+  id : INT
+  name : NVARCHAR(15)
+}
+
+class admission_types {
+  id : INT
+  name : NVARCHAR(20)
+}
+
+class social_networks {
+  id : INT
+  name : NVARCHAR(20)
+}
+
+class clubs {
+  id : INT
+  name : NVARCHAR(80)
+  slug : NVARCHAR(40)
+  description : NVARCHAR(1000)
+  mission : NVARCHAR(500)
+  foundation_year : INT
+  logo_url : NVARCHAR(255)
+  cover_url : NVARCHAR(255)
+  contact_email : NVARCHAR(100)
+  contact_phone : NVARCHAR(20)
+  meeting_place : NVARCHAR(120)
+  created_at : DATETIME2
+  category_id : INT
+  club_status_id : INT
+  admission_type_id : INT
+  created_by : INT
+}
+
+class club_images {
+  id : INT
+  url : NVARCHAR(255)
+  caption : NVARCHAR(120)
+  sort_order : INT
+  club_id : INT
+}
+
+class club_social_links {
+  id : INT
+  url : NVARCHAR(255)
+  club_id : INT
+  social_network_id : INT
+}
+
+}
+
+' =====================================================
+' HU-3 : DIRECTORIO Y MEMBRESIAS
+' =====================================================
+package "HU-3 Directorio y membresias" {
+
+class request_statuses {
+  id : INT
+  name : NVARCHAR(15)
+}
+
+class membership_statuses {
+  id : INT
+  name : NVARCHAR(15)
+}
+
+class member_roles {
+  id : INT
+  name : NVARCHAR(40)
+  is_board : BIT
+}
+
+class membership_requests {
+  id : INT
+  message : NVARCHAR(500)
+  requested_at : DATETIME2
+  resolved_at : DATETIME2
+  rejection_reason : NVARCHAR(300)
+  user_id : INT
+  club_id : INT
+  request_status_id : INT
+  resolved_by : INT
+}
+
+class memberships {
+  id : INT
+  joined_at : DATETIME2
+  left_at : DATETIME2
+  removal_reason : NVARCHAR(300)
+  user_id : INT
+  club_id : INT
+  member_role_id : INT
+  membership_status_id : INT
+  removed_by : INT
+}
+
+}
+
+' =====================================================
+' HU-4 : ACTIVIDADES
+' =====================================================
+package "HU-4 Actividades" {
+
+class activity_types {
+  id : INT
+  name : NVARCHAR(30)
+}
+
+class activity_statuses {
+  id : INT
+  name : NVARCHAR(15)
+}
+
+class activities {
+  id : INT
+  title : NVARCHAR(120)
+  description : NVARCHAR(2000)
+  activity_date : DATE
+  start_time : TIME
+  end_time : TIME
+  location : NVARCHAR(120)
+  capacity : INT
+  open_to_non_members : BIT
+  image_url : NVARCHAR(255)
+  cancellation_reason : NVARCHAR(300)
+  cancelled_at : DATETIME2
+  published_at : DATETIME2
+  created_at : DATETIME2
+  club_id : INT
+  activity_type_id : INT
+  activity_status_id : INT
+  created_by : INT
+  source_activity_id : INT
+}
+
+}
+
+' =====================================================
+' HU-5 : INSCRIPCIONES Y ASISTENCIA
+' =====================================================
+package "HU-5 Inscripciones y asistencia" {
+
+class registration_statuses {
+  id : INT
+  name : NVARCHAR(20)
+}
+
+class registrations {
+  id : INT
+  registered_at : DATETIME2
+  waitlist_position : INT
+  cancelled_at : DATETIME2
+  user_id : INT
+  activity_id : INT
+  registration_status_id : INT
+}
+
+class attendance_sheets {
+  id : INT
+  closed_at : DATETIME2
+  activity_id : INT
+  closed_by : INT
+}
+
+class attendances {
+  id : INT
+  attended : BIT
+  marked_at : DATETIME2
+  registration_id : INT
+  marked_by : INT
+}
+
+}
+
+' =====================================================
+' HU-6 : TABLON DEL CLUB (complementaria)
+' =====================================================
+package "HU-6 Tablon del club" {
+
+class priorities {
+  id : INT
+  name : NVARCHAR(15)
+}
+
+class visibilities {
+  id : INT
+  name : NVARCHAR(20)
+}
+
+class announcements {
+  id : INT
+  title : NVARCHAR(120)
+  content : NVARCHAR(MAX)
+  published_at : DATETIME2
+  updated_at : DATETIME2
+  is_pinned : BIT
+  club_id : INT
+  priority_id : INT
+  visibility_id : INT
+  author_id : INT
+}
+
+class comments {
+  id : INT
+  content : NVARCHAR(1000)
+  created_at : DATETIME2
+  updated_at : DATETIME2
+  announcement_id : INT
+  user_id : INT
+}
+
+}
+
+' ---------------- Relaciones HU-1 ----------------
+roles ||--o{ users : role_id
+' La carrera es opcional: la cuenta del administrador no tiene carrera.
+careers |o--o{ users : career_id
+
+users ||--o{ users_interests : user_id
+interests ||--o{ users_interests : interest_id
+
+users ||--o{ password_resets : user_id
+
+' ---------------- Relaciones HU-2 ----------------
+categories ||--o{ clubs : category_id
+club_statuses ||--o{ clubs : club_status_id
+admission_types ||--o{ clubs : admission_type_id
+users ||--o{ clubs : created_by
+
+clubs ||--o{ club_images : club_id
+clubs ||--o{ club_social_links : club_id
+social_networks ||--o{ club_social_links : social_network_id
+
+' ---------------- Relaciones HU-3 ----------------
+users ||--o{ membership_requests : user_id
+clubs ||--o{ membership_requests : club_id
+request_statuses ||--o{ membership_requests : request_status_id
+users |o--o{ membership_requests : resolved_by
+
+users ||--o{ memberships : user_id
+clubs ||--o{ memberships : club_id
+member_roles ||--o{ memberships : member_role_id
+membership_statuses ||--o{ memberships : membership_status_id
+users |o--o{ memberships : removed_by
+
+' ---------------- Relaciones HU-4 ----------------
+clubs ||--o{ activities : club_id
+activity_types ||--o{ activities : activity_type_id
+activity_statuses ||--o{ activities : activity_status_id
+users ||--o{ activities : created_by
+activities |o--o{ activities : source_activity_id
+
+' ---------------- Relaciones HU-5 ----------------
+users ||--o{ registrations : user_id
+activities ||--o{ registrations : activity_id
+registration_statuses ||--o{ registrations : registration_status_id
+
+activities ||--o| attendance_sheets : activity_id
+users |o--o{ attendance_sheets : closed_by
+
+registrations ||--o| attendances : registration_id
+users ||--o{ attendances : marked_by
+
+' ---------------- Relaciones HU-6 ----------------
+clubs ||--o{ announcements : club_id
+priorities ||--o{ announcements : priority_id
+visibilities ||--o{ announcements : visibility_id
+users ||--o{ announcements : author_id
+
+announcements ||--o{ comments : announcement_id
+users ||--o{ comments : user_id
+
+@enduml

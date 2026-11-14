@@ -1,0 +1,26 @@
+<!-- views/estudiante/home.ejs -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/OWO.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- CSS del Admin o de React -->
+  <link rel="stylesheet" href="/dist/css/index.css">
+  <link rel="stylesheet" href="/dist/css/estudiante.css">
+  <link rel="stylesheet" href="/dist/css/FichaPublicaClub.css">
+  <!-- CSS compartido que Vite genera para el directorio (lo usan estudiante y visitante) -->
+  <link rel="stylesheet" href="/dist/css/DirectorioEstudiante.css">
+
+  <title><%= title %></title>
+</head>
+<body>
+
+  <!-- Renderizado del cuerpo de EJS -->
+  <div id="root"></div>
+
+  <!-- JavaScript principal que arranca React -->
+  <script type="module" src="/dist/js/estudiante.js"></script>
+</body>
+</html>

@@ -1,0 +1,303 @@
+ <!-- views\website\home.ejs-->
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Inicio | Vida Universitaria</title>
+        <link rel="icon" type="image/png" href="/OWO.png">
+        <!-- Bootstrap 5 -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        >
+
+        <!-- Fuente -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        >
+
+        <!-- Estilos exclusivos de esta vista -->
+        <link rel="stylesheet" href="/assets/css/home.css">
+    </head>
+
+  <body>
+
+    <div class="pagina-inicio">
+
+        <!-- ================= NAVBAR ================= -->
+        <header class="navbar-principal">
+            <a href="/" class="marca">
+                Vida Universitaria
+            </a>
+
+            <nav class="nav-enlaces">
+                <a href="/" class="activo">Inicio</a>
+                <a href="/visitante/directorio">Directorio</a>
+                <a href="/visitante/cartelera">Cartelera</a>
+                <a href="/registrar-club">Registrar mi club</a>
+            </nav>
+
+            <div class="nav-acciones">
+                <a href="/login" class="enlace-sesion">
+                    Iniciar sesión
+                </a>
+
+                <a href="/registro" class="boton-cuenta">
+                    Crear cuenta
+                </a>
+            </div>
+        </header>
+
+
+        <!-- ================= CONTENIDO ================= -->
+        <main class="contenido-principal">
+
+            <!-- HERO -->
+            <section class="hero-inicio">
+
+                <div class="hero-texto">
+                    <h1>Encuentra tu club y sal del aula</h1>
+
+                    <p>
+                        Doce clubes activos y decenas de actividades cada ciclo.
+                        Explora el directorio, solicita tu ingreso e inscríbete
+                        a lo que viene.
+                    </p>
+
+                    <form
+                        class="buscador"
+                        action="/directorio"
+                        method="GET"
+                        id="formBuscador"
+                    >
+                        <input
+                            type="search"
+                            name="buscar"
+                            id="buscarClub"
+                            placeholder="Busca un club o actividad: «Robótica»"
+                            aria-label="Buscar clubes o actividades"
+                        >
+
+                        <button type="submit">Buscar</button>
+                    </form>
+                </div>
+
+                <!-- Espacio para la imagen principal -->
+                <div class="hero-imagen">
+                    <img src=".\assets\img\portada.jpg" alt="Portada clubes">
+                </div>
+
+            </section>
+
+
+            <!-- ================= CLUBES DESTACADOS ================= -->
+            <section class="seccion-clubes">
+
+                <div class="encabezado-seccion">
+                    <h2>Clubes destacados</h2>
+
+                    <a href="/visitante/directorio" class="enlace-seccion">
+                        Ver todo el directorio →
+                    </a>
+                </div>
+
+                <div class="grid-clubes">
+
+                    <!-- Club 1 -->
+                    <a href="/visitante/directorio" class="tarjeta-club">
+                        <div class="club-imagen">
+                             <img src=".\assets\img\miniPortadas.jpg" alt="Portada clubes" class="club-imagen">
+                        </div>
+
+                        <div class="club-contenido">
+                            <h3>Club de Robótica</h3>
+                            <span class="etiqueta-club tecnologia">
+                                Tecnología
+                            </span>
+                            <p>64 miembros</p>
+                        </div>
+                    </a>
+
+                    <!-- Club 2 -->
+                    <a href="/visitante/directorio" class="tarjeta-club">
+                        <div class="club-imagen">
+                             <img src=".\assets\img\miniPortadas.jpg" alt="Portada clubes" class="club-imagen">
+                        </div>
+
+                        <div class="club-contenido">
+                            <h3>Tuna Universitaria</h3>
+                            <span class="etiqueta-club cultura">
+                                Cultura
+                            </span>
+                            <p>38 miembros</p>
+                        </div>
+                    </a>
+
+                    <!-- Club 3 -->
+                    <a href="/visitante/directorio" class="tarjeta-club">
+                        <div class="club-imagen">
+                             <img src=".\assets\img\miniPortadas.jpg" alt="Portada clubes" class="club-imagen">
+                        </div>
+
+                        <div class="club-contenido">
+                            <h3>Club de Voleibol</h3>
+                            <span class="etiqueta-club deportes">
+                                Deportes
+                            </span>
+                            <p>52 miembros</p>
+                        </div>
+                    </a>
+
+                    <!-- Club 4 -->
+                    <a href="/visitante/directorio" class="tarjeta-club">
+                        <div class="club-imagen">
+                             <img src=".\assets\img\miniPortadas.jpg" alt="Portada clubes" class="club-imagen">
+                        </div>
+
+                        <div class="club-contenido">
+                            <h3>Grupo de Teatro</h3>
+                            <span class="etiqueta-club arte">
+                                Arte
+                            </span>
+                            <p>29 miembros</p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+
+            <!-- ================= PRÓXIMAS ACTIVIDADES ================= -->
+            <section class="seccion-actividades">
+
+                <div class="encabezado-seccion">
+                    <h2>Próximas actividades</h2>
+
+                    <a href="/visitante/cartelera" class="enlace-seccion">
+                        Ver la cartelera →
+                    </a>
+                </div>
+
+                <div class="grid-actividades">
+
+                    <!-- Actividad 1 -->
+                    <a href="/visitante/cartelera" class="tarjeta-actividad">
+                        <div class="fecha-actividad">
+                            <span>SEP</span>
+                            <strong>18</strong>
+                        </div>
+
+                        <div class="actividad-info">
+                            <h3>Taller de introducción a Arduino</h3>
+                            <p>Club de Robótica · Laboratorio H-210</p>
+                        </div>
+                    </a>
+
+                    <!-- Actividad 2 -->
+                    <a href="/visitante/cartelera" class="tarjeta-actividad">
+                        <div class="fecha-actividad">
+                            <span>SEP</span>
+                            <strong>22</strong>
+                        </div>
+
+                        <div class="actividad-info">
+                            <h3>Torneo interno de voleibol</h3>
+                            <p>Club de Voleibol · Coliseo</p>
+                        </div>
+                    </a>
+
+                    <!-- Actividad 3 -->
+                    <a href="/visitante/cartelera" class="tarjeta-actividad">
+                        <div class="fecha-actividad">
+                            <span>SEP</span>
+                            <strong>26</strong>
+                        </div>
+
+                        <div class="actividad-info">
+                            <h3>Salida fotográfica al centro histórico</h3>
+                            <p>Club de Fotografía · Explanada central</p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+
+        </main>
+
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="footer-principal">
+
+            <div class="footer-identidad">
+                <h2>Vida Universitaria</h2>
+                <p>Universidad de Lima · Bienestar Estudiantil</p>
+                <a href="mailto:clubes@ulima.edu.pe">
+                    clubes@ulima.edu.pe · anexo 30412
+                </a>
+            </div>
+
+            <div class="footer-columna">
+                <h3>EXPLORAR</h3>
+                <a href="/visitante/directorio">Directorio de clubes</a>
+                <a href="/visitante/cartelera">Cartelera de actividades</a>
+            </div>
+
+            <div class="footer-columna">
+                <h3>CLUBES</h3>
+                <a href="/registrar-club">Registrar un club</a>
+                <a href="/reglamento">Reglamento de agrupaciones</a>
+            </div>
+
+            <div class="footer-columna">
+                <h3>AYUDA</h3>
+                <a href="/preguntas-frecuentes">Preguntas frecuentes</a>
+                <a href="/soporte">Soporte</a>
+            </div>
+
+            <div class="footer-legal">
+                <p>© 2026 Universidad de Lima</p>
+                <a href="/terminos">Términos</a>
+                <span>·</span>
+                <a href="/privacidad">Privacidad</a>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>   
+
+</body>
+</html>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const formulario = document.getElementById('formBuscador');
+    const campoBusqueda = document.getElementById('buscarClub');
+
+    if (!formulario || !campoBusqueda) return;
+
+    formulario.addEventListener('submit', (event) => {
+        if (!campoBusqueda.value.trim()) {
+            event.preventDefault();
+            campoBusqueda.focus();
+            campoBusqueda.setCustomValidity(
+                'Escribe el nombre de un club o actividad.'
+            );
+            campoBusqueda.reportValidity();
+        } else {
+            campoBusqueda.setCustomValidity('');
+        }
+    });
+
+    campoBusqueda.addEventListener('input', () => {
+        campoBusqueda.setCustomValidity('');
+    });
+});
+
+</script>

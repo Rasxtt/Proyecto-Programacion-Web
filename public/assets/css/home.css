@@ -1,0 +1,672 @@
+:root {
+    --morado: #7132ad;
+    --morado-hover: #5e2795;
+    --texto: #272237;
+    --texto-secundario: #817895;
+    --fondo: #fbfaff;
+    --borde: #eee9f3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: var(--texto);
+    background: #fff;
+    font-size: 20px;
+}
+
+/* Reserva siempre el espacio de la barra de scroll para que el navbar y el
+   footer no se muevan entre páginas largas y cortas. */
+html {
+    scrollbar-gutter: stable;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Contenedor de todas las páginas de la historia 1: ocupa toda la pantalla
+   para que el footer siempre quede pegado abajo (ver .footer-principal). */
+.pagina-inicio,
+.pagina-login,
+.pagina-cuenta-creada,
+.pagina-resetPasword,
+.cuenta-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar-principal {
+    min-height: 70px;
+    padding: 0 28px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+    color: var(--morado);
+    font-size: 15px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.marca:hover {
+    color: var(--morado-hover);
+}
+
+.nav-enlaces {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-left: 24px;
+}
+
+.nav-enlaces a {
+    color: #292536;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-enlaces a:hover,
+.nav-enlaces a.activo {
+    color: var(--morado);
+}
+
+.nav-acciones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.enlace-sesion {
+    color: var(--morado);
+    font-size: 15px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.boton-cuenta {
+    padding: 6px 15px;
+    border-radius: 7px;
+    background: var(--morado);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.boton-cuenta:hover {
+    background: var(--morado-hover);
+    color: #fff;
+}
+
+/* ================= CONTENIDO ================= */
+
+.contenido-principal {
+    flex: 1;
+    padding: 18px 28px 29px;
+    background: var(--fondo);
+}
+
+/* ================= HERO ================= */
+
+.hero-inicio {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 26px;
+    margin-bottom: 17px;
+}
+
+.hero-texto h1 {
+  padding-top: 31px;
+    margin: 0 0 7px;
+    color: #211c2c;
+    font-size: clamp(37px, 2.7vw, 26px);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.hero-texto p {
+    max-width: 539px;
+    margin: 0 0 12px;
+    color: #746987;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.buscador {
+  padding-top: 5px;
+    display: flex;
+    align-items: stretch;
+    gap: 9px;
+    max-width: 470px;
+}
+
+.buscador input {
+    flex: 1;
+    min-width: 0;
+    height: 37px;
+    padding: 16 21px;
+    border: 1px solid #eae4f0;
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    color: var(--texto);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.buscador input::placeholder {
+    color: #817895;
+    opacity: 1;
+}
+
+.buscador input:focus {
+    border-color: #a778d2;
+    box-shadow: 0 0 0 2px rgba(113, 50, 173, .08);
+}
+
+.buscador button {
+    min-width: 77px;
+    padding: 6 13px;
+    border: 0;
+    border-radius: 6px;
+    background: #17a5a5;
+    color: #fff;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.buscador button:hover {
+    background: #118d8d;
+}
+
+.hero-imagen {
+    height: 300px;
+    object-fit: cover; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    overflow: hidden;
+    background-color: #f3edf9;
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, .75) 0,
+        rgba(255, 255, 255, .75) 4px,
+        transparent 4px,
+        transparent 10px
+    );
+}
+
+.hero-imagen span {
+    color: #a79ab9;
+    font-family: monospace;
+    font-size: 7px;
+    letter-spacing: .1px;
+    text-align: center;
+}
+
+/* ================= SECCIONES ================= */
+
+.seccion-clubes {
+    margin-bottom: 14px;
+}
+
+.encabezado-seccion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.encabezado-seccion h2 {
+  padding-top: 23px;
+    margin: 0;
+    color: var(--texto);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+}
+
+.enlace-seccion {
+    color: var(--morado);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.enlace-seccion:hover {
+    color: var(--morado-hover);
+    text-decoration: underline;
+}
+
+/* ================= TARJETAS DE CLUBES ================= */
+
+.grid-clubes {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 0.3fr));
+    gap: 10px;
+}
+
+.tarjeta-club {
+    min-width: 0;
+    overflow: hidden;
+    display: block;
+    border: 1px solid #eee9f3;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(42, 28, 61, .09);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.tarjeta-club:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(42, 28, 61, .13);
+}
+
+.club-imagen {
+    height: 48px;
+    width: 370px;
+    background-color: #f3edf9;
+    background-image: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, .75) 0,
+        rgba(255, 255, 255, .75) 4px,
+        transparent 4px,
+        transparent 10px
+    );
+}
+
+.club-contenido {
+    padding: 8px 8px 7px;
+}
+
+.club-contenido h3 {
+    margin: 0 0 4px;
+    overflow: hidden;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.etiqueta-club {
+   display: inline-block;
+    padding: 2px 9px;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.tecnologia {
+    background: #3679b9;
+}
+
+.cultura {
+    background: #c12c61;
+}
+
+.deportes {
+    background: #27875c;
+}
+
+.arte {
+    background: #a43eb1;
+}
+
+.club-contenido p {
+    margin: 3px 0 0;
+    color: #817895;
+    font-size: 11px;
+}
+
+/* ================= ACTIVIDADES ================= */
+
+.seccion-actividades {
+    margin-bottom: 0;
+}
+
+.grid-actividades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.tarjeta-actividad {
+        min-width: 5px;
+    min-height: 69px;
+    padding: 6px 6px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border: 1px solid #eee9f3;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color .2s ease;
+}
+
+.tarjeta-actividad:hover {
+    border-color: #cdb3e7;
+}
+
+.fecha-actividad {
+        width: 54px;
+    min-width: 37px;
+    height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #f0e7fa;
+}
+
+.fecha-actividad span {
+    color: var(--morado);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.fecha-actividad strong {
+    color: var(--morado);
+    font-size: 17px;
+    line-height: 1.15;
+    font-weight: 800;
+}
+
+.actividad-info {
+    min-width: 0;
+}
+
+.actividad-info h3 {
+    margin: 0 0 3px;
+    overflow: hidden;
+    color: var(--texto);
+    font-size: 12px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.actividad-info p {
+    margin: 0;
+    overflow: hidden;
+    color: #746987;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ================= FOOTER ================= */
+
+.footer-principal {
+    display: grid;
+    grid-template-columns: 2.3fr .8fr .8fr .8fr 1fr;
+    align-items: start;
+    gap: 22px;
+    padding: 17px 28px 14px;
+    margin-top: auto;
+    background: #20172a;
+    color: #fff;
+}
+
+.footer-identidad h2 {
+    margin: 0 0 4px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.footer-identidad p,
+.footer-identidad a {
+    display: block;
+    margin: 0;
+    color: #c8bed2;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.footer-columna {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.footer-columna h3 {
+    margin: 0 0 2px;
+    color: #b5a0ca;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .6px;
+}
+
+.footer-columna a {
+    color: #d1c8d9;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.footer-columna a:hover,
+.footer-identidad a:hover,
+.footer-legal a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-legal {
+    align-self: center;
+    text-align: right;
+}
+
+.footer-legal p,
+.footer-legal a,
+.footer-legal span {
+    margin: 0;
+    color: #a99bb8;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.footer-legal a {
+    display: inline-block;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (min-width: 1400px) {
+    .contenido-principal {
+        padding-right: 38px;
+        padding-left: 38px;
+    }
+
+    .navbar-principal {
+        padding-right: 39px;
+        padding-left: 28px;
+    }
+
+    .footer-principal {
+        padding-right: 38px;
+        padding-left: 38px;
+    }
+}
+
+@media (max-width: 900px) {
+    .navbar-principal {
+        padding: 10px 18px;
+        flex-wrap: wrap;
+        row-gap: 12px;
+    }
+
+    .nav-enlaces {
+        gap: 12px;
+        margin-left: 18px;
+    }
+
+    .contenido-principal {
+        padding: 22px 18px;
+    }
+
+    .hero-inicio {
+        gap: 18px;
+    }
+
+    .grid-clubes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-actividades {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-principal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        padding: 22px 18px;
+    }
+
+    .footer-identidad {
+        grid-column: 1 / -1;
+    }
+
+    .footer-legal {
+        grid-column: 1 / -1;
+        text-align: left;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar-principal {
+        padding: 13px 15px;
+    }
+
+    .marca {
+        font-size: 13px;
+    }
+
+    .nav-enlaces {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        margin: 0;
+        gap: 14px;
+        overflow-x: auto;
+    }
+
+    .nav-enlaces a {
+        font-size: 10px;
+    }
+
+    .enlace-sesion {
+        font-size: 15px;
+    }
+
+    .boton-cuenta {
+        padding: 7px 9px;
+        font-size: 15px;
+    }
+
+    .hero-inicio {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .hero-texto h1 {
+        font-size: 35px;
+    }
+
+    .hero-texto p {
+        font-size: 14px;
+        margin: 15px 0px 15px;
+    }
+
+    .buscador {
+        max-width: none;
+    }
+
+    .buscador input {
+        height: 38px;
+        font-size: 10px;
+    }
+
+    .buscador button {
+        min-width: 72px;
+        font-size: 10px;
+    }
+
+    .hero-imagen {
+        min-height: 160px;
+    }
+
+    .encabezado-seccion h2 {
+        font-size: 13px;
+    }
+
+    .enlace-seccion {
+        font-size: 9px;
+    }
+
+    .grid-clubes {
+        gap: 10px;
+    }
+
+    .club-imagen {
+        height: 70px;
+    }
+
+    .club-contenido {
+        padding: 10px;
+    }
+
+    .club-contenido h3 {
+        font-size: 10px;
+    }
+
+    .etiqueta-club {
+        font-size: 8px;
+    }
+
+    .club-contenido p {
+        font-size: 9px;
+    }
+
+    .tarjeta-actividad {
+        min-height: 62px;
+        padding: 9px;
+    }
+
+    .actividad-info h3 {
+        font-size: 10px;
+        white-space: normal;
+    }
+
+    .actividad-info p {
+        font-size: 9px;
+        white-space: normal;
+    }
+
+    .footer-principal {
+        gap: 20px 14px;
+    }
+}

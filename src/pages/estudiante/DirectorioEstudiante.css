@@ -1,0 +1,262 @@
+/* src/pages/estudiante/DirectorioEstudiante.css */
+.directorio-estudiante {
+  --de-primary: #6b2fa8;
+  --de-primary-dark: #4f2280;
+  --de-primary-soft: #f0e9f9;
+  --de-accent: #17a2a2;
+  --de-bg: #fbfafd;
+  --de-border: #e6e1ee;
+  --de-text: #1e1728;
+  --de-muted: #6e6580;
+  background: var(--de-bg);
+  color: var(--de-text);
+  min-height: 560px;
+  font-family: inherit;
+}
+
+.directorio-estudiante * { box-sizing: border-box; }
+.directorio-estudiante button,
+.directorio-estudiante input,
+.directorio-estudiante select,
+.directorio-estudiante textarea { font: inherit; }
+
+.de-container {
+  width: min(100% - 64px, 1808px);
+  margin: 0 auto;
+  padding: 22px 0 14px;
+}
+
+.de-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--de-muted);
+  margin-bottom: 8px;
+}
+.de-breadcrumb-separator { color: #b1a9bf; }
+
+.de-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.de-heading-row h1 {
+  font-size: clamp(28px, 2vw, 34px);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  margin: 0 0 4px;
+  color: var(--de-text);
+}
+.de-subtitle { color: var(--de-muted); font-size: 14px; margin: 0; }
+.de-tools-row { display: flex; align-items: center; gap: 10px; }
+.de-search {
+  width: clamp(220px, 22vw, 350px);
+  min-height: 43px;
+  border: 1px solid var(--de-border);
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  box-shadow: 0 2px 5px rgba(30, 23, 40, 0.025);
+}
+.de-search:focus-within { border-color: #bda0dc; box-shadow: 0 0 0 3px rgba(107, 47, 168, 0.08); }
+.de-search-icon { font-size: 24px; color: #8a7e9a; line-height: 1; transform: rotate(-20deg); }
+.de-search input { min-width: 0; width: 100%; border: 0; outline: 0; background: transparent; color: var(--de-text); font-size: 13px; }
+.de-search input::placeholder { color: #8a8198; }
+.de-search-clear { border: 0; background: transparent; font-size: 20px; color: var(--de-muted); cursor: pointer; padding: 0 2px; }
+.de-sort-control select,
+.de-status-filter select {
+  appearance: none;
+  background: #fff;
+  border: 1px solid var(--de-border);
+  border-radius: 10px;
+  color: var(--de-text);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 12px;
+  outline: none;
+  min-height: 43px;
+  padding: 0 32px 0 13px;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m1 1 4 4 4-4' fill='none' stroke='%236e6580' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.de-sort-control select:focus, .de-status-filter select:focus { border-color: #bda0dc; }
+
+.de-filters { border-bottom: 1px solid var(--de-border); padding-bottom: 12px; margin-bottom: 19px; }
+.de-category-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.de-category-chip {
+  border: 1px solid var(--de-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--de-muted);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color .16s, border-color .16s, color .16s, transform .16s;
+}
+.de-category-chip:hover { border-color: #c7b0e0; transform: translateY(-1px); }
+.de-category-chip.selected.de-chip-all { color: #fff; border-color: var(--de-primary); background: var(--de-primary); }
+.de-chip-cultura { color: #b5305f; }
+.de-chip-deportes { color: #1f7a4d; }
+.de-chip-tecnologia { color: #2563a8; }
+.de-chip-social { color: #c2681c; }
+.de-chip-academico { color: #5a3fa0; }
+.de-chip-arte { color: #a63ba6; }
+.de-category-chip.selected:not(.de-chip-all) { background: var(--de-primary-soft); border-color: currentColor; }
+.de-status-filter { margin-left: 3px; }
+.de-status-filter select { border-radius: 999px; min-height: 34px; font-size: 12px; padding-left: 14px; font-weight: 600; }
+.de-active-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; color: var(--de-muted); font-size: 12px; }
+.de-filter-tag { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 5px 9px; background: #eaf1fb; color: #3b6fa8; border: 1px solid #d6e5f7; font-weight: 600; }
+.de-filter-tag span { font-size: 16px; line-height: 12px; }
+.de-filter-tecnologia { color: #2563a8; background: #edf5ff; border-color: #cfe4fd; }
+.de-filter-deportes { color: #1f7a4d; background: #edf8f0; border-color: #d1ecda; }
+.de-filter-cultura { color: #b5305f; background: #fff0f5; border-color: #f8d1de; }
+.de-filter-social { color: #a45514; background: #fff5e9; border-color: #f5dfc6; }
+.de-filter-academico { color: #5a3fa0; background: #f3efff; border-color: #ded5ff; }
+.de-filter-arte { color: #a63ba6; background: #fff0ff; border-color: #f4d3f4; }
+.de-filter-state, .de-filter-query { color: var(--de-muted); background: #f4f1f7; border-color: var(--de-border); }
+.de-clear-filters { background: transparent; border: 0; color: var(--de-primary); font-size: 12px; font-weight: 700; padding: 4px 2px; cursor: pointer; }
+.de-clear-filters:hover { text-decoration: underline; }
+
+.de-clubs-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.de-club-card {
+  position: relative;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--de-border);
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(30, 23, 40, .08);
+  overflow: hidden;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.de-club-card:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(30, 23, 40, .11); }
+.de-club-banner {
+  height: 39px;
+  background-color: #f0e9f9;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.7) 0, rgba(255,255,255,.7) 5px, transparent 5px, transparent 11px);
+}
+.de-banner-tecnologia { background-color: #eee5fa; }
+.de-banner-cultura { background-color: #f9e7ee; }
+.de-banner-deportes { background-color: #e4f3e9; }
+.de-banner-academico { background-color: #eee9fa; }
+.de-banner-social { background-color: #f9eddf; }
+.de-banner-arte { background-color: #f8e7f7; }
+.de-club-avatar {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(30, 23, 40, .08);
+  font-size: 10px;
+  font-weight: 800;
+}
+.de-avatar-tecnologia { color: #2563a8; background: #f0e9f9; }
+.de-avatar-cultura { color: #b5305f; background: #fdf1f5; }
+.de-avatar-deportes { color: #1f7a4d; background: #eff8f1; }
+.de-avatar-academico { color: #5a3fa0; background: #f1edff; }
+.de-avatar-social { color: #c2681c; background: #fff5e9; }
+.de-avatar-arte { color: #a63ba6; background: #fff0ff; }
+.de-club-card-content { padding: 20px 14px 13px; }
+.de-club-title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 22px; }
+.de-club-title-row h2 { margin: 0 0 8px; font-size: 15px; line-height: 1.35; font-weight: 800; letter-spacing: -.15px; overflow-wrap: anywhere; }
+.de-state-badge { border-radius: 999px; padding: 3px 7px; font-size: 10px; font-weight: 700; white-space: nowrap; }
+.de-state-receso { color: #9a6710; background: #fff6d7; }
+.de-state-inactivo { color: #b4322b; background: #fdeceb; }
+.de-category-label { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 8px; font-size: 10px; line-height: 1.25; font-weight: 700; color: #fff; }
+.de-label-tecnologia { background: #2563a8; }
+.de-label-cultura { background: #b5305f; }
+.de-label-deportes { background: #1f7a4d; }
+.de-label-academico { background: #5a3fa0; }
+.de-label-social { background: #c2681c; }
+.de-label-arte { background: #a63ba6; }
+.de-club-meta { margin: 9px 0 12px; color: var(--de-muted); font-size: 11px; line-height: 1.4; }
+.de-club-meta span { padding: 0 3px; }
+.de-club-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.de-btn { display: inline-flex; min-height: 31px; align-items: center; justify-content: center; text-align: center; border-radius: 7px; border: 1px solid transparent; padding: 6px 12px; font-size: 11px; line-height: 1.1; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.de-btn-primary { color: #fff; background: var(--de-primary); border-color: var(--de-primary); }
+.de-btn-primary:hover { background: var(--de-primary-dark); border-color: var(--de-primary-dark); }
+.de-btn-outline { background: #fff; color: var(--de-primary); border-color: var(--de-primary); }
+.de-btn-outline:hover { background: var(--de-primary-soft); }
+.de-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.de-btn-quiet { border-color: transparent; background: transparent; color: var(--de-text); }
+.de-btn-quiet:hover { background: #f6f2f9; }
+
+.de-list-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; color: var(--de-muted); font-size: 12px; }
+.de-list-footer p { margin: 0; }
+.de-pagination { display: flex; align-items: center; gap: 4px; }
+.de-pagination button { min-width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--de-border); background: #fff; color: var(--de-muted); cursor: pointer; font-size: 12px; }
+.de-pagination button.current { background: var(--de-primary); border-color: var(--de-primary); color: #fff; }
+.de-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+.de-pagination button:not(:disabled):hover:not(.current) { border-color: #c3a6de; color: var(--de-primary); }
+
+.de-empty-state { min-height: 275px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: #fff; border: 1px solid var(--de-border); border-radius: 14px; padding: 32px; }
+.de-empty-icon { width: 38px; height: 38px; display: flex; justify-content: center; align-items: center; background: var(--de-primary-soft); color: var(--de-primary); border-radius: 50%; font-weight: 800; font-size: 18px; margin-bottom: 12px; }
+.de-empty-state h2 { font-size: 18px; margin: 0 0 8px; }
+.de-empty-state p { color: var(--de-muted); margin: 0 0 16px; font-size: 13px; }
+
+.de-modal-backdrop { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(30, 23, 40, .48); }
+.de-request-modal { position: relative; width: min(100%, 510px); background: #fff; border: 1px solid var(--de-border); border-radius: 16px; box-shadow: 0 18px 55px rgba(30, 23, 40, .25); padding: 24px; }
+.de-modal-close { position: absolute; right: 14px; top: 11px; width: 30px; height: 30px; border: 0; border-radius: 50%; color: var(--de-muted); background: transparent; font-size: 24px; cursor: pointer; }
+.de-modal-close:hover { background: #f5f1f8; }
+.de-modal-club-avatar { width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 12px; font-weight: 800; margin-bottom: 12px; }
+.de-modal-heading h2 { margin: 0 0 5px; font-size: 21px; font-weight: 800; }
+.de-modal-heading p { margin: 0 0 17px; color: var(--de-muted); font-size: 12px; }
+.de-modal-heading p span { padding: 0 4px; }
+.de-modal-info { border: 1px solid; border-radius: 9px; padding: 12px 14px; font-size: 12px; line-height: 1.55; margin-bottom: 18px; }
+.de-modal-warning { color: #93600d; background: #fff7e8; border-color: #f4dfba; }
+.de-modal-success { color: #1e7f4d; background: #eaf7ef; border-color: #ccebd7; }
+.de-message-label { display: block; font-size: 12px; font-weight: 800; margin-bottom: 7px; }
+.de-message-label span { font-weight: 500; color: var(--de-muted); }
+.de-request-modal textarea { width: 100%; border: 1px solid var(--de-border); border-radius: 9px; padding: 11px 12px; color: var(--de-text); resize: vertical; outline: none; min-height: 100px; font-size: 12px; line-height: 1.5; }
+.de-request-modal textarea:focus { border-color: #bda0dc; box-shadow: 0 0 0 3px rgba(107, 47, 168, .08); }
+.de-request-modal textarea::placeholder { color: #988da5; }
+.de-modal-bottom-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 10px; color: #8a8198; font-size: 11px; }
+.de-modal-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.de-toast { position: fixed; z-index: 1000; right: 24px; bottom: 24px; max-width: min(500px, calc(100vw - 32px)); padding: 14px 15px; display: flex; align-items: flex-start; gap: 14px; color: #1e7f4d; background: #eaf7ef; border: 1px solid #ccebd7; border-radius: 10px; box-shadow: 0 8px 25px rgba(30, 23, 40, .12); font-size: 13px; line-height: 1.4; }
+.de-toast button { flex-shrink: 0; padding: 0 2px; border: 0; background: transparent; color: inherit; font-size: 19px; cursor: pointer; line-height: 1; }
+.de-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 1250px) {
+  .de-clubs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .de-heading-row { align-items: flex-start; flex-direction: column; }
+  .de-tools-row { width: 100%; }
+  .de-search { flex: 1; width: auto; }
+}
+@media (max-width: 850px) {
+  .de-container { width: min(100% - 32px, 720px); padding-top: 18px; }
+  .de-clubs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .de-heading-row h1 { font-size: 28px; }
+  .de-tools-row { align-items: stretch; flex-direction: column; }
+  .de-search { width: 100%; min-height: 42px; }
+  .de-sort-control select { width: 100%; }
+  .de-category-chip { padding: 7px 12px; }
+  .de-status-filter { margin-left: 0; }
+  .de-list-footer { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 520px) {
+  .de-container { width: min(100% - 24px, 480px); }
+  .de-clubs-grid { grid-template-columns: 1fr; }
+  .de-club-card-content { padding-left: 16px; padding-right: 16px; }
+  .de-club-actions .de-btn { min-height: 34px; }
+  .de-modal-backdrop { padding: 12px; }
+  .de-request-modal { padding: 20px 16px; }
+  .de-modal-bottom-row { align-items: flex-start; flex-direction: column; }
+  .de-modal-actions { width: 100%; }
+  .de-modal-actions .de-btn { flex: 1; }
+}

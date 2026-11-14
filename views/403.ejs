@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'No tienes permiso para ver esta página | Vida Universitaria' %></title>
+  <link rel="icon" type="image/x-icon" href="/OWO.png">
+  <!-- Fuente Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #fdfcff;
+      color: #1e152a;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      background-color: #ffffff;
+      border-bottom: 1px solid #f0ecf5;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: #632096;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #1e152a;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #632096;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .notifications {
+      font-size: 13px;
+      color: #6e647c;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .notifications:hover {
+      color: #632096;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      background-color: #efe5f9;
+      color: #632096;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .avatar:hover {
+      opacity: 0.85;
+    }
+
+    /* ================= MAIN CONTENT (ERROR 403) ================= */
+    .main-content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+
+    .error-container {
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .icon-circle {
+      width: 56px;
+      height: 56px;
+      background-color: #faeedb;
+      color: #b56b14;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 auto 16px auto;
+    }
+
+    .error-code {
+      color: #b56b14;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .error-title {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1e152a;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .error-description {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #6e647c;
+      margin-bottom: 28px;
+    }
+
+    .error-description a {
+      color: #632096;
+      text-decoration: underline;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background-color: #632096;
+      color: #ffffff;
+      border: 1px solid #632096;
+    }
+
+    .btn-primary:hover {
+      background-color: #4f1879;
+      border-color: #4f1879;
+      color: #ffffff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #632096;
+      border: 1px solid #9c75bd;
+    }
+
+    .btn-outline:hover {
+      background-color: #f6f0fb;
+      color: #4f1879;
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      background-color: #1c1326;
+      color: #ffffff;
+      padding: 36px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 30px;
+    }
+
+    .footer-brand h2 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .footer-brand p {
+      font-size: 12px;
+      color: #b5aec0;
+      line-height: 1.6;
+    }
+
+    .footer-brand a {
+      color: #b5aec0;
+      text-decoration: none;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .footer-brand a:hover {
+      color: #ffffff;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 64px;
+      flex-wrap: wrap;
+    }
+
+    .footer-col h3 {
+      font-size: 10px;
+      font-weight: 700;
+      color: #8c8299;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 6px;
+    }
+
+    .footer-col ul a {
+      text-decoration: none;
+      color: #d8d3df;
+      font-size: 12px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col ul a:hover {
+      color: #ffffff;
+    }
+
+    .footer-legal {
+      text-align: right;
+      font-size: 11px;
+      color: #8c8299;
+      line-height: 1.6;
+      align-self: center;
+    }
+
+    .footer-legal a {
+      color: #8c8299;
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsividad */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 20px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .footer {
+        flex-direction: column;
+        padding: 30px 20px;
+      }
+      .footer-nav {
+        gap: 32px;
+      }
+      .footer-legal {
+        text-align: left;
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegación superior (Estudiante según Mockup 1.6) -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/" class="brand">Vida Universitaria</a>
+      <ul class="nav-links">
+        <li><a href="/directorio">Directorio</a></li>
+        <li><a href="/cartelera">Cartelera</a></li>
+        <li><a href="/mis-clubes">Mis clubes</a></li>
+        <li><a href="/mis-inscripciones">Mis inscripciones</a></li>
+      </ul>
+    </div>
+    <div class="nav-right">
+      <a href="/cartelera" class="notifications">Avisos · 3</a>
+      <a href="/miCuenta" class="avatar" title="Mi perfil"><%= typeof session !== 'undefined' && session && session.user ? session.user.iniciales : '' %></a>
+    </div>
+  </header>
+
+  <!-- Contenido central (Error 403) -->
+  <main class="main-content">
+    <div class="error-container">
+      <div class="icon-circle">!</div>
+      <div class="error-code">ERROR 403</div>
+      <h1 class="error-title">No tienes permiso para ver esta página</h1>
+      <p class="error-description">
+        Esta sección pertenece al panel de la directiva del Club de Robótica. Tu cuenta de estudiante no administra este club. Si crees que es un error, escribe a <a href="mailto:clubes@ulima.edu.pe">clubes@ulima.edu.pe</a>.
+      </p>
+      <div class="button-group">
+        <a href="/directorio" class="btn btn-primary">Volver al directorio</a>
+        <a href="/mis-clubes" class="btn btn-outline">Ir a mis clubes</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de página (Footer) -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <h2>Vida Universitaria</h2>
+      <p>Universidad de Lima · Bienestar Estudiantil</p>
+      <p><a href="mailto:clubes@ulima.edu.pe">clubes@ulima.edu.pe · anexo 30412</a></p>
+    </div>
+
+    <div class="footer-nav">
+      <div class="footer-col">
+        <h3>EXPLORAR</h3>
+        <ul>
+          <li><a href="/directorio">Directorio de clubes</a></li>
+          <li><a href="/cartelera">Cartelera de actividades</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>CLUBES</h3>
+        <ul>
+          <li><a href="/registrar-club">Registrar un club</a></li>
+          <li><a href="/reglamento">Reglamento de agrupaciones</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>AYUDA</h3>
+        <ul>
+          <li><a href="/faq">Preguntas frecuentes</a></li>
+          <li><a href="mailto:clubes@ulima.edu.pe">Soporte</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <p>© 2026 Universidad de Lima</p>
+      <p><a href="/terminos">Términos</a> · <a href="/privacidad">Privacidad</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

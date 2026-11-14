@@ -1,0 +1,42 @@
+<!-- views/layouts/website.ejs -->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/x-icon" href="/OWO.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap 5 (Agregado globalmente para todas las páginas) -->
+  <link href="https://jsdelivr.net" rel="stylesheet">
+
+  <!-- Fuente Inter (Agregada aquí para que funcione en todo el sitio) -->
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- CSS propio -->
+  <link rel="stylesheet" href="/dist/css/login.css">
+
+  <!-- CSS del login -->
+  <link rel="stylesheet" href="/assets/css/home.css">
+
+  <title><%= title %></title>
+</head>
+
+<body class="d-flex flex-column min-vh-100 m-0 p-0">
+
+  <!-- NAVBAR AUTOMÁTICO -->
+  <%- include("partials/_navbar") %>
+
+  <!-- CONTENIDO DINÁMICO -->
+  <main class="flex-grow-1 w-100 m-0 p-0">
+    <%- body %>
+  </main>
+
+  <!-- FOOTER AUTOMÁTICO -->
+  <%- include("partials/_footer") %>
+
+  <!-- Bootstrap JS Global -->
+  <script src="https://jsdelivr.net"></script>
+
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+<!--views\website\recuperarP3.ejs-->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva contraseña | Vida Universitaria</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS existentes y CSS exclusivo del paso 3 -->
+    <link rel="stylesheet" href="/assets/css/recuperarPassw.css">
+    <link rel="stylesheet" href="/assets/css/home.css">
+    <link rel="stylesheet" href="/assets/css/recuperarNuevaPassw.css">
+</head>
+
+<body>
+
+<div class="pagina-resetPasword">
+
+    <!-- NAVBAR -->
+    <header class="navbar-principal">
+        <a href="/" class="marca">Vida Universitaria</a>
+
+        <nav class="nav-enlaces">
+            <a href="/" class="activo">Inicio</a>
+            <a href="/visitante/directorio">Directorio</a>
+            <a href="/visitante/cartelera">Cartelera</a>
+            <a href="/registrar-club">Registrar mi club</a>
+        </nav>
+
+        <div class="nav-acciones">
+            <a href="/login" class="enlace-sesion">Iniciar sesión</a>
+            <a href="/registro" class="boton-cuenta">Crear cuenta</a>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="recuperar-pagina recuperar-nueva-pagina">
+
+        <section class="recuperar-contenedor recuperar-nueva-contenedor"
+                 aria-labelledby="tituloNuevaPassw">
+
+            <!-- PASOS -->
+            <div class="recuperar-pasos" aria-label="Paso 3 de 3">
+
+                <span class="recuperar-paso recuperar-nueva-completado">✓</span>
+
+                <span class="recuperar-linea recuperar-nueva-linea-activa"></span>
+
+                <span class="recuperar-paso recuperar-nueva-completado">✓</span>
+
+                <span class="recuperar-linea recuperar-nueva-linea-activa"></span>
+
+                <span class="recuperar-paso activo" aria-current="step">3</span>
+
+            </div>
+
+            <p class="recuperar-nueva-etiqueta">
+                PASO 3 · NUEVA CONTRASEÑA
+            </p>
+
+            <h1 class="recuperar-titulo recuperar-nueva-titulo" id="tituloNuevaPassw">
+                Crea una contraseña nueva
+            </h1>
+
+            <p class="recuperar-nueva-descripcion">
+                Ingresa y confirma tu nueva contraseña para recuperar el acceso a tu cuenta.
+            </p>
+
+            <!-- FORMULARIO -->
+            <form
+                class="recuperar-formulario recuperar-nueva-formulario"
+                id="formularioNuevaPassw"
+                action="/nueva-paso3/<%= typeof token !== 'undefined' ? encodeURIComponent(token) : '' %>"
+                method="POST"
+                novalidate
+            >
+
+                <!-- NUEVA CONTRASEÑA -->
+                <label class="recuperar-label" for="nuevaPassw">
+                    NUEVA CONTRASEÑA
+                </label>
+
+                <div class="recuperar-nueva-input-grupo">
+
+                    <input
+                        class="recuperar-input"
+                        type="password"
+                        id="nuevaPassw"
+                        name="password"
+                        placeholder="Ingresa tu nueva contraseña"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <button
+                        class="recuperar-nueva-ver"
+                        type="button"
+                        data-target="nuevaPassw"
+                        aria-label="Mostrar contraseña"
+                        aria-pressed="false"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="17" height="17" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <p class="recuperar-nueva-ayuda" id="ayudaPassw">
+                    Mínimo 8 caracteres, con una mayúscula y un número.
+                </p>
+
+                <!-- NIVEL DE SEGURIDAD -->
+                <div class="recuperar-nueva-seguridad">
+
+                    <div class="recuperar-nueva-barra"
+                         id="barraSeguridad"
+                         role="progressbar"
+                         aria-label="Nivel de seguridad"
+                         aria-valuemin="0"
+                         aria-valuemax="4"
+                         aria-valuenow="0">
+                        <span id="progresoSeguridad"></span>
+                    </div>
+
+                    <span class="recuperar-nueva-nivel" id="nivelSeguridad">
+                        Ingresa una contraseña
+                    </span>
+
+                </div>
+
+                <!-- CONFIRMAR CONTRASEÑA -->
+                <label class="recuperar-label" for="confirmarPassw">
+                    CONFIRMAR CONTRASEÑA
+                </label>
+
+                <div class="recuperar-nueva-input-grupo">
+
+                    <input
+                        class="recuperar-input"
+                        type="password"
+                        id="confirmarPassw"
+                        name="confirmarPassword"
+                        placeholder="Confirma tu nueva contraseña"
+                        autocomplete="new-password"
+                        minlength="8"
+                        maxlength="128"
+                        required
+                    >
+
+                    <button
+                        class="recuperar-nueva-ver"
+                        type="button"
+                        data-target="confirmarPassw"
+                        aria-label="Mostrar confirmación de contraseña"
+                        aria-pressed="false"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="17" height="17" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor"
+                             stroke-width="1.8" stroke-linecap="round"
+                             stroke-linejoin="round" aria-hidden="true">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <!-- MENSAJES -->
+                <p class="recuperar-mensaje"
+                   id="mensajeNuevaPassw"
+                   role="status"
+                   aria-live="polite"
+                   style="<%= typeof error !== 'undefined' && error ? 'display:block; color:#C53030' : '' %>"><%= typeof error !== 'undefined' ? error : '' %></p>
+
+                <!-- BOTÓN GUARDAR -->
+                <button
+                    class="recuperar-boton recuperar-nueva-guardar"
+                    type="submit"
+                    id="botonGuardarPassw">
+                    Guardar contraseña
+                </button>
+
+               
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-principal">
+
+        <div class="footer-identidad">
+            <h2>Vida Universitaria</h2>
+            <p>Universidad de Lima · Bienestar Estudiantil</p>
+            <a href="mailto:clubes@ulima.edu.pe">
+                clubes@ulima.edu.pe · anexo 30412
+            </a>
+        </div>
+
+        <div class="footer-columna">
+            <h3>EXPLORAR</h3>
+            <a href="/visitante/directorio">Directorio de clubes</a>
+            <a href="/visitante/cartelera">Cartelera de actividades</a>
+        </div>
+
+        <div class="footer-columna">
+            <h3>CLUBES</h3>
+            <a href="/registrar-club">Registrar un club</a>
+            <a href="/reglamento">Reglamento de agrupaciones</a>
+        </div>
+
+        <div class="footer-columna">
+            <h3>AYUDA</h3>
+            <a href="/preguntas-frecuentes">Preguntas frecuentes</a>
+            <a href="/soporte">Soporte</a>
+        </div>
+
+        <div class="footer-legal">
+            <p>© 2026 Universidad de Lima</p>
+            <a href="/terminos">Términos</a>
+            <span>·</span>
+            <a href="/privacidad">Privacidad</a>
+        </div>
+
+    </footer>
+
+</div>
+</body>
+</html>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JAVASCRIPT DEL PASO 3 -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const formulario = document.getElementById('formularioNuevaPassw');
+    const nuevaPassw = document.getElementById('nuevaPassw');
+    const confirmarPassw = document.getElementById('confirmarPassw');
+    const barraSeguridad = document.getElementById('barraSeguridad');
+    const progresoSeguridad = document.getElementById('progresoSeguridad');
+    const nivelSeguridad = document.getElementById('nivelSeguridad');
+    const mensajeError = document.getElementById('mensajeNuevaPassw');
+    const botonSubmit = document.getElementById('botonGuardarPassw');
+
+    // 1. FUNCIONALIDAD: Validar fortaleza de contraseña en tiempo real
+    nuevaPassw.addEventListener('input', () => {
+        const valor = nuevaPassw.value;
+        let score = 0;
+
+        if (valor.length >= 8) score++;
+        if (/[A-Z]/.test(valor)) score++; // Tiene mayúscula
+        if (/[0-9]/.test(valor)) score++; // Tiene número
+        if (/[^A-Za-z0-9]/.test(valor)) score++; // Tiene carácter especial
+
+        // Control visual de la barra de progreso
+        progresoSeguridad.style.width = (score * 25) + '%';
+        
+        if (score === 0) {
+            progresoSeguridad.style.backgroundColor = '#ced4da';
+            nivelSeguridad.textContent = 'Ingresa una contraseña';
+            nivelSeguridad.style.color = '#718096';
+        } else if (score <= 1) {
+            progresoSeguridad.style.backgroundColor = '#E53E3E'; // Rojo
+            nivelSeguridad.textContent = 'Débil (Falta mayúscula o número)';
+            nivelSeguridad.style.color = '#E53E3E';
+        } else if (score <= 3) {
+            progresoSeguridad.style.backgroundColor = '#DD6B20'; // Naranja
+            nivelSeguridad.textContent = 'Segura';
+            nivelSeguridad.style.color = '#DD6B20';
+        } else {
+            progresoSeguridad.style.backgroundColor = '#38A169'; // Verde
+            nivelSeguridad.textContent = 'Muy Segura';
+            nivelSeguridad.style.color = '#38A169';
+        }
+    });
+
+    // 2. FUNCIONALIDAD: Validación al intentar enviar el formulario
+    formulario.addEventListener('submit', (event) => {
+        // Limpiar mensajes previos
+        mensajeError.textContent = '';
+        mensajeError.style.display = 'none';
+
+        // Validar que cumpla con los requisitos mínimos (8 caracteres, mayúscula y número)
+        const passVal = nuevaPassw.value;
+        const tieneMayuscula = /[A-Z]/.test(passVal);
+        const tieneNumero = /[0-9]/.test(passVal);
+
+        if (passVal.length < 8 || !tieneMayuscula || !tieneNumero) {
+            event.preventDefault(); // Detiene el envío
+            mensajeError.textContent = 'La contraseña debe tener mínimo 8 caracteres, una mayúscula y un número.';
+            mensajeError.style.color = '#C53030';
+            mensajeError.style.display = 'block';
+            return;
+        }
+
+        // Validar que ambas contraseñas coincidan
+        if (nuevaPassw.value !== confirmarPassw.value) {
+            event.preventDefault(); // Detiene el envío
+            mensajeError.textContent = 'Las contraseñas no coinciden. Por favor, verifícalas.';
+            mensajeError.style.color = '#C53030';
+            mensajeError.style.display = 'block';
+            return;
+        }
+
+        // 3. FUNCIONALIDAD: Efecto visual de carga si todo está correcto
+        botonSubmit.textContent = 'Guardando contraseña...';
+        botonSubmit.disabled = true;
+        nuevaPassw.readOnly = true;
+        confirmarPassw.readOnly = true;
+    });
+
+    // 4. FUNCIONALIDAD: Mostrar / Ocultar contraseñas al dar clic en el ojo (SVG)
+    const botonesVer = document.querySelectorAll('.recuperar-nueva-ver');
+    botonesVer.forEach(boton => {
+        boton.addEventListener('click', () => {
+            const targetId = boton.getAttribute('data-target');
+            const inputTarget = document.getElementById(targetId);
+            
+            if (inputTarget.type === 'password') {
+                inputTarget.type = 'text';
+                boton.setAttribute('aria-pressed', 'true');
+            } else {
+                inputTarget.type = 'password';
+                boton.setAttribute('aria-pressed', 'false');
+            }
+        });
+    });
+});
+</script>
+
+

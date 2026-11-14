@@ -1,0 +1,631 @@
+
+/* ==============================
+<!-- public/assets/css/miCuenta.css -->
+   MI CUENTA - ESTILOS DEL CUERPO
+   ============================== */
+
+   
+.cuenta-page {
+  --cuenta-purple: #7034b1;
+  --cuenta-purple-dark: #5e2799;
+  --cuenta-purple-light: #f3eafd;
+  --cuenta-text: #292334;
+  --cuenta-muted: #827b91;
+  --cuenta-border: #eee9f4;
+  --cuenta-background: #faf9fc;
+
+  min-height: 530px;
+  flex: 1;
+  padding: 40px 40px 68px;
+  background: var(--cuenta-background);
+  color: var(--cuenta-text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.cuenta-page *,
+.cuenta-page *::before,
+.cuenta-page *::after {
+  box-sizing: border-box;
+}
+
+.cuenta-page button,
+.cuenta-page input,
+.cuenta-page select {
+  font: inherit;
+}
+
+/* El navbar y el footer ocupan todo el ancho, como en las demás páginas.
+   Solo el contenido de la cuenta mantiene su ancho máximo de antes. */
+.cuenta-container {
+  width: 100%;
+}
+
+.cuenta-heading,
+.cuenta-layout,
+.cuenta-message {
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cuenta-heading {
+  margin-bottom: 12px;
+}
+
+.cuenta-breadcrumb {
+  margin: 0 0 5px;
+  color: var(--cuenta-muted);
+  font-size: 10px;
+}
+
+.cuenta-heading h1 {
+  margin: 0;
+  color: var(--cuenta-text);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* Distribución principal */
+
+.cuenta-layout {
+  display: grid;
+  grid-template-columns: 171px minmax(300px, 1.12fr) minmax(300px, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.cuenta-card,
+.cuenta-profile {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--cuenta-border);
+  border-radius: 9px;
+}
+
+/* Perfil */
+
+.cuenta-profile {
+  padding: 14px 7px;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 10px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #f2ebfa;
+}
+
+.profile-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 101%;
+  height: 111%;
+  color: #a49ab5;
+  background: repeating-linear-gradient(
+    135deg,
+    #f5effb,
+    #f5effb 5px,
+    #eee5f8 5px,
+    #eee5f8 10px
+  );
+  font-size: 7px;
+}
+
+.cuenta-profile h2 {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.profile-career {
+  margin: 0 0 12px;
+  color: #655e70;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.btn-photo {
+  width: 100%;
+  min-height: 25px;
+  padding: 5px;
+  color: var(--cuenta-purple);
+  background: #fff;
+  border: 1px solid #b991df;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.btn-photo:hover {
+  color: #fff;
+  background: var(--cuenta-purple);
+}
+
+.profile-stats {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid #f1edf5;
+  text-align: left;
+}
+
+.profile-stats p {
+  margin: 0 0 5px;
+  color: #746d81;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+/* Tarjetas */
+
+.cuenta-card {
+  padding: 12px 7px;
+}
+
+.card-title {
+  margin: 0 0 12px;
+  color: var(--cuenta-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* Campos */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 8px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: -23px;
+  margin-bottom: 8px;
+}
+
+.form-field label {
+  margin-bottom: 7px;
+  color: #817890;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.45px;
+  text-transform: uppercase;
+}
+
+.form-field input,
+.form-field select {
+  display: block;
+  width: 100%;
+  height: 38px;
+  min-width: 0;
+  padding: 4px 5px;
+  color: #302b3b;
+  background: #fff;
+  border: 1px solid #ece7f1;
+  border-radius: 6px;
+  outline: none;
+  font-size: 11px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #9b6bc8;
+  box-shadow: 0 0 0 2px rgb(112 52 177 / 9%);
+}
+
+.form-field input[readonly] {
+  color: #777083;
+  background: #f6f3f9;
+  cursor: not-allowed;
+}
+
+.form-field input::placeholder {
+  color: #a49bad;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.field-help {
+  margin-top: 4px;
+  color: #898195;
+  font-size: 8px;
+}
+
+/* Intereses */
+
+.interests-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.interest-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 18px;
+  padding: 3px 8px;
+  color: #633198;
+  background: var(--cuenta-purple-light);
+  border: 1px solid #bd96e2;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.remove-interest {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.btn-add-interest {
+  min-height: 19px;
+  padding: 3px 8px;
+  color: #756c83;
+  background: #fff;
+  border: 1px solid #e9e2f0;
+  border-radius: 20px;
+  font-size: 9px;
+  cursor: pointer;
+}
+
+.btn-add-interest:hover {
+  border-color: var(--cuenta-purple);
+  color: var(--cuenta-purple);
+}
+
+/* Botones */
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+}
+
+.btn-primary,
+.btn-discard {
+  min-height: 26px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  color: #fff;
+  background: var(--cuenta-purple);
+  border: 1px solid var(--cuenta-purple);
+}
+
+.btn-primary:hover {
+  background: var(--cuenta-purple-dark);
+  border-color: var(--cuenta-purple-dark);
+}
+
+.btn-discard {
+  color: var(--cuenta-purple);
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.btn-discard:hover {
+  background: #f6effd;
+}
+
+/* Columna derecha */
+
+.cuenta-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Contraseña */
+
+.password-card .card-title {
+  margin-bottom: 11px;
+}
+
+.password-card .form-field {
+  margin-bottom: 9px;
+}
+
+.btn-password {
+  width: 100%;
+  margin-top: 1px;
+}
+
+/* Avisos por correo */
+
+.notifications-card .card-title {
+  margin-bottom: 8px;
+}
+
+.notification-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 25px;
+  padding: 5px 0;
+  border-bottom: 1px solid #f1edf5;
+}
+
+.notification-item:last-of-type {
+  border-bottom: none;
+}
+
+.notification-item > label:first-child {
+  color: #373142;
+  font-size: 11px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Interruptores */
+
+.switch {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 25px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.switch-slider {
+  position: absolute;
+  inset: 0;
+  background: #e7e1ee;
+  border: 1px solid #e3dbea;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+
+.switch-slider::before {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  content: "";
+  box-shadow: 0 1px 2px rgb(0 0 0 / 10%);
+  transition: transform 0.2s;
+}
+
+.switch input:checked + .switch-slider {
+  background: var(--cuenta-purple);
+  border-color: var(--cuenta-purple);
+}
+
+.switch input:checked + .switch-slider::before {
+  transform: translateX(11px);
+}
+
+.switch input:focus-visible + .switch-slider {
+  outline: 2px solid #b991df;
+  outline-offset: 2px;
+}
+
+.btn-save-notifications {
+  display: none;
+  width: 100%;
+  margin-top: 9px;
+  padding: 7px 10px;
+  color: var(--cuenta-purple);
+  background: #f7f1fd;
+  border: 1px solid #e8d8f8;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notifications-card:hover .btn-save-notifications,
+.notifications-card:focus-within .btn-save-notifications {
+  display: block;
+}
+
+/* Mensajes de estado */
+
+.cuenta-message {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5d9f3;
+  border-radius: 6px;
+  color: #633198;
+  background: #f7f1fd;
+  font-size: 11px;
+}
+
+.cuenta-message.visible {
+  display: block;
+}
+
+.cuenta-message.error {
+  color: #a12636;
+  background: #fff2f3;
+  border-color: #f2cbd0;
+}
+
+/* Accesibilidad */
+
+.cuenta-page button:focus-visible {
+  outline: 2px solid #9b6bc8;
+  outline-offset: 2px;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+  .cuenta-layout {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .cuenta-profile {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .datos-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cuenta-right-column {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+/* Móvil */
+
+@media (max-width: 650px) {
+  .cuenta-page {
+    padding: 16px 12px 28px;
+  }
+
+  .cuenta-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .cuenta-profile,
+  .datos-card,
+  .cuenta-right-column {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cuenta-profile {
+    padding: 18px 14px;
+  }
+
+  .profile-avatar {
+    width: 76px;
+    height: 76px;
+  }
+
+  .cuenta-profile h2 {
+    font-size: 13px;
+  }
+
+  .profile-career {
+    font-size: 10px;
+  }
+
+  .profile-stats {
+    max-width: 230px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .cuenta-card {
+    padding: 16px 13px;
+  }
+
+  .card-title {
+    font-size: 14px;
+  }
+
+  .form-field label {
+    font-size: 9px;
+  }
+
+  .form-field input,
+  .form-field select {
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .form-grid {
+    gap: 12px 9px;
+  }
+
+  .cuenta-right-column {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .password-card,
+  .notifications-card {
+    width: 100%;
+  }
+
+  .btn-primary,
+  .btn-discard {
+    min-height: 36px;
+    font-size: 11px;
+  }
+
+  .notification-item > label:first-child {
+    font-size: 11px;
+  }
+
+  .btn-save-notifications {
+    display: block;
+  }
+}
+
+@media (max-width: 360px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-field-full {
+    grid-column: auto;
+  }
+
+  .form-actions {
+    gap: 4px;
+  }
+
+  .btn-primary,
+  .btn-discard {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+}
