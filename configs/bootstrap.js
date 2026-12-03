@@ -8,21 +8,39 @@ import engine from 'ejs-mate';
 import dotenv from 'dotenv';
 import flash from 'connect-flash';
 import FileStore from 'session-file-store';
+import connectPgSimple from 'connect-pg-simple';
+import pg from 'pg';
 import fs from 'fs';
 import crypto from 'crypto';
 
 import websiteRoutes from '../website/routes.js';
 import adminRoutes from '../admin/configs/routes.js';
+import { createPgPoolConfig } from './database.js';
 import { notFoundHandler, viewFlash, viewEnv, viewSession, viewHelpers } from './middlewares.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const FileStoreSession = FileStore(session);
+const PgSession = connectPgSimple(session);
 
 dotenv.config();
 
 // Detectar si estamos en Vercel
 const isVercel = process.env.VERCEL === '1' || process.env.VERCEL === 'true';
+
+function isOriginAllowed(origin, allowedOrigins) {
+  if (!origin) return false;
+  return allowedOrigins.some((pattern) => {
+    const trimmed = pattern.trim();
+    if (!trimmed) return false;
+    if (trimmed === '*') return true;
+    if (trimmed.includes('*')) {
+      const escaped = trimmed.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*');
+      return new RegExp(`^${escaped}$`).test(origin);
+    }
+    return origin === trimmed;
+  });
+}
 
 export default function bootstrap(app) {
   // Logs - solo en desarrollo o si está activado
@@ -36,34 +54,24 @@ export default function bootstrap(app) {
 
   // CORS middleware - Configurar para Vercel
   app.use((req, res, next) => {
-    const allowedOrigins = process.env.CORS_ORIGIN 
-      ? process.env.CORS_ORIGIN.split(',') 
+    const allowedOrigins = process.env.CORS_ORIGIN
+      ? process.env.CORS_ORIGIN.split(',')
       : ['https://*.vercel.app', 'http://localhost:4000', 'http://localhost:3000'];
-    
+
     const origin = req.headers.origin;
-    if (allowedOrigins.includes('*') || (origin && allowedOrigins.some(allowed => origin.includes(allowed.replace('*', ''))))) {
+    if (allowedOrigins.includes('*') || isOriginAllowed(origin, allowedOrigins)) {
       res.header('Access-Control-Allow-Origin', origin || '*');
     }
-    
+
     res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
     res.header('Access-Control-Allow-Headers', 'Content-Type,Authorization');
     res.header('Access-Control-Allow-Credentials', 'true');
-    
+
     if (req.method === 'OPTIONS') {
       return res.sendStatus(200);
     }
     next();
   });
-
-  // Configuración de sesiones - Adaptada para Vercel
-  const sessionPath = isVercel 
-    ? '/tmp/sessions' 
-    : path.join(__dirname, '../../sessions');
-
-  // Crear directorio de sesiones (solo en local)
-  if (!isVercel && !fs.existsSync(sessionPath)) {
-    fs.mkdirSync(sessionPath, { recursive: true });
-  }
 
   // Configuración de la sesión
   const sessionConfig = {
@@ -71,32 +79,38 @@ export default function bootstrap(app) {
     resave: false,
     saveUninitialized: false,
     cookie: {
-      secure: process.env.NODE_ENV === 'production',
+      secure: process.env.NODE_ENV === 'production' || isVercel,
       maxAge: 1000 * 60 * 60 * 24,
       httpOnly: true,
       sameSite: 'lax'
     }
   };
 
-  // En Vercel, usar store con path de /tmp
-  if (isVercel) {
-    // Crear directorio temporal si no existe
-    if (!fs.existsSync('/tmp/sessions')) {
-      fs.mkdirSync('/tmp/sessions', { recursive: true });
-    }
-    
-    sessionConfig.store = new FileStoreSession({
-      path: '/tmp/sessions',
-      retries: 0,
-      ttl: 60 * 60 * 24,
-      reapInterval: 60 * 60 // Limpiar cada hora
+  const hasDbConfig = Boolean(process.env.DB_HOST || process.env.DATABASE_URL || process.env.DB);
+  const usePgSession = (isVercel || process.env.SESSION_STORE === 'pg') && hasDbConfig;
+
+  if (usePgSession) {
+    // En Vercel/serverless, usar PostgreSQL para persistir sesiones entre instancias y cold starts
+    sessionConfig.store = new PgSession({
+      pool: new pg.Pool(createPgPoolConfig()),
+      tableName: 'user_sessions',
+      createTableIfMissing: true
     });
   } else {
-    // En local, usar el path normal
+    // En local (o fallback sin BD configurada), usar FileStore
+    const sessionPath = isVercel
+      ? '/tmp/sessions'
+      : path.join(__dirname, '../../sessions');
+
+    if (!fs.existsSync(sessionPath)) {
+      fs.mkdirSync(sessionPath, { recursive: true });
+    }
+
     sessionConfig.store = new FileStoreSession({
       path: sessionPath,
       retries: 0,
-      ttl: 60 * 60 * 24
+      ttl: 60 * 60 * 24,
+      ...(isVercel ? { reapInterval: 60 * 60 } : {})
     });
   }
 
